@@ -18,7 +18,7 @@ public class PlayerStats : CharacterStats
     public int Experience { get; private set; }
     public int ExperienceRequired { get; private set; }
 
-    private float experienceGrowthFactor = 1.5f;
+    private float experienceGrowthFactor = 1.25f;
     private int baseExperienceRequired = 100;
 
     // =========================
