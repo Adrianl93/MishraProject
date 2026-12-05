@@ -27,6 +27,11 @@ public class CharacterRegenerationController : NetworkBehaviour
     [SerializeField]
     private float staminaRegenPerStamina = 0.50f;
 
+    [Tooltip("Segundos sin gastar stamina antes de que empiece a regenerarse. " +
+             "Hace que atacar sin parar si agote la stamina.")]
+    [SerializeField]
+    private float staminaRegenDelay = 0.7f;
+
     private Character character;
     private CharacterStats stats;
     private ResourceController resources;
@@ -143,6 +148,9 @@ public class CharacterRegenerationController : NetworkBehaviour
             return;
 
         if (stats.CurrentStamina >= stats.Stamina.Value)
+            return;
+
+        if (Time.time - stats.LastStaminaUseTime < staminaRegenDelay)
             return;
 
         float amount =

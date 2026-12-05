@@ -7,8 +7,9 @@ public class OrcAttackState : EnemyStateAttack
     private float heavyAttackTimer;
 
     public OrcAttackState(Enemy enemy, EnemyAIController ai)
-        : base(enemy, ai, attackCooldown: 1.8f)
+        : base(enemy, ai, attackCooldown: CooldownFromData(enemy, 1.8f))
     {
+        heavyAttackCooldown = HeavyCooldownFromData(enemy, 4f);
         heavyAttackTimer = heavyAttackCooldown;
     }
 

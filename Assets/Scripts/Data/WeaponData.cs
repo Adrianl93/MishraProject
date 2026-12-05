@@ -59,7 +59,7 @@ public class WeaponData : ItemData, IEquippable
     [Tooltip("Null = arma melee")]
     [SerializeField] private GameObject projectilePrefab;
 
-    [Tooltip("Velocidad del proyectil")]
+    [Tooltip("SIN USO: la velocidad real sale del prefab del proyectil (NetworkProjectile).")]
     [SerializeField] private float projectileSpeed = 20f;
 
     [Tooltip("Prefab especial para magia/skill")]
@@ -100,11 +100,11 @@ public class WeaponData : ItemData, IEquippable
 
     [Header("Rangos")]
 
-    [Tooltip("Rango melee")]
+    [Tooltip("SIN USO: el alcance melee sale del stat AttackRange del personaje.")]
     [SerializeField]
     private float meleeRange = 2f;
 
-    [Tooltip("Rango de proyectiles")]
+    [Tooltip("SIN USO: el alcance del proyectil sale de su vida util y velocidad (NetworkProjectile).")]
     [SerializeField]
     private float projectileRange = 25f;
 

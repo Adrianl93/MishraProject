@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using Unity.Netcode;
 
@@ -6,6 +7,10 @@ public abstract class EnemyStateAttack : EnemyState
     protected float attackCooldown;
     protected float attackTimer;
 
+    // true mientras hay un disparo a distancia esperando su momento de impacto.
+    // Mientras tanto no se arranca otro ataque (si no, la animacion se reiniciaba y se desincronizaba).
+    protected bool attackPending;
+
     public EnemyStateAttack(
         Enemy enemy,
         EnemyAIController ai,
@@ -13,13 +18,25 @@ public abstract class EnemyStateAttack : EnemyState
         : base(enemy, ai)
     {
         this.attackCooldown = attackCooldown;
+
+        // Cooldown propio de los enemigos a distancia (EnemyData > Ranged Attack Cooldown).
+        EnemyData data = enemy != null ? enemy.Data : null;
+
+        if (data != null &&
+            data.AttackType != EnemyAttackType.Melee &&
+            data.RangedAttackCooldown > 0f)
+        {
+            this.attackCooldown = data.RangedAttackCooldown;
+        }
     }
 
     public override void OnEnter()
     {
         if (!enemy.IsServer) return;
 
-        attackTimer = attackCooldown;
+        // Arranca a mitad del cooldown: al entrar en combate el primer golpe no sale al instante.
+        attackTimer = attackCooldown * 0.5f;
+        attackPending = false;
 
         Debug.Log($"[{enemy.name}] Attack State ENTER");
     }
@@ -84,7 +101,7 @@ public abstract class EnemyStateAttack : EnemyState
 
         attackTimer += Time.deltaTime;
 
-        if (attackTimer >= attackCooldown)
+        if (attackTimer >= attackCooldown && !attackPending)
         {
             attackTimer = 0f;
 
@@ -138,6 +155,69 @@ public abstract class EnemyStateAttack : EnemyState
     // =========================
     // ATTACK
     // =========================
+
+    // =========================
+    // DATOS Y WINDUP (helpers para los estados)
+    // =========================
+
+    /// <summary>Cooldown del ataque liviano segun el EnemyData; si no hay dato usa el valor por defecto.</summary>
+    protected static float CooldownFromData(Enemy e, float fallback)
+    {
+        EnemyData d = e != null ? e.Data : null;
+        return d != null && d.AttackCooldown > 0f ? d.AttackCooldown : fallback;
+    }
+
+    /// <summary>Cooldown del ataque pesado segun el EnemyData; si no hay dato usa el valor por defecto.</summary>
+    protected static float HeavyCooldownFromData(Enemy e, float fallback)
+    {
+        EnemyData d = e != null ? e.Data : null;
+        return d != null && d.HeavyAttackCooldown > 0f ? d.HeavyAttackCooldown : fallback;
+    }
+
+    /// <summary>Reproduce la animacion de ataque y devuelve los segundos hasta el impacto.</summary>
+    protected float BeginAttackWindup(AttackAnimKind kind)
+    {
+        enemy.PlayAttackAnimation(kind);
+
+        EnemyData data = enemy.Data;
+
+        // Windup configurado a mano en el EnemyData; si es 0, el del clip (o el valor por defecto).
+        float windup = data != null && data.RangedWindup > 0f
+            ? data.RangedWindup
+            : enemy.GetAttackWindup(kind);
+
+        // El cooldown nunca baja de windup + un margen: un disparo no puede pisar al anterior.
+        attackCooldown = Mathf.Max(attackCooldown, windup + 0.25f);
+
+        attackPending = true;
+
+        return windup;
+    }
+
+    /// <summary>Ejecuta la accion tras el windup, solo si el enemigo sigue vivo.</summary>
+    protected void RunAfterWindup(float delay, System.Action action)
+    {
+        if (delay <= 0f)
+        {
+            attackPending = false;
+            action();
+            return;
+        }
+
+        enemy.StartCoroutine(RunAfterWindupRoutine(delay, action));
+    }
+
+    private IEnumerator RunAfterWindupRoutine(float delay, System.Action action)
+    {
+        yield return new WaitForSeconds(delay);
+
+        attackPending = false;
+
+        if (enemy == null || !enemy.IsSpawned || enemy.GetStats().CurrentHealth <= 0f)
+            yield break;
+
+        action();
+    }
 
     protected abstract void PerformAttack();
 }

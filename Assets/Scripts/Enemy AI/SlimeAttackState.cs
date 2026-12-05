@@ -10,7 +10,7 @@ public class SlimeAttackState : EnemyStateAttack
     private float repositionInterval = 1.5f;
 
     public SlimeAttackState(Enemy enemy, SlimeAIController ai)
-        : base(enemy, ai, attackCooldown: 2f)
+        : base(enemy, ai, attackCooldown: CooldownFromData(enemy, 2f))
     {
         slimeAI = ai;
     }
@@ -59,6 +59,24 @@ public class SlimeAttackState : EnemyStateAttack
     }
 
     protected override void PerformAttack()
+    {
+        if (!enemy.IsServer) return;
+        if (ai.CurrentTarget == null) return;
+
+        // Sin proyectil: el ataque basico pasa por CombatController (que ya tiene su windup).
+        if (slimeAI.ProjectilePrefab == null)
+        {
+            FireProjectileNow();
+            return;
+        }
+
+        // Con proyectil: antes salia sin animacion y al instante. Ahora se reproduce el ataque
+        // y el proyectil sale en el momento del impacto.
+        float windup = BeginAttackWindup(AttackAnimKind.Light);
+        RunAfterWindup(windup, FireProjectileNow);
+    }
+
+    private void FireProjectileNow()
     {
         if (ai.CurrentTarget == null)
             return;

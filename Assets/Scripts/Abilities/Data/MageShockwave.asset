@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MageShockwaveAbility
   cooldown: 4
   damageMultiplier: 2.5
-  radius: 18
+  radius: 12
   damageLayers:
     serializedVersion: 2
     m_Bits: 72

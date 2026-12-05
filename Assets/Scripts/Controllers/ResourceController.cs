@@ -24,12 +24,13 @@ public class ResourceController : NetworkBehaviour
         stats.Heal(amount);
     }
 
-    public void TakeDamage(float amount)
+    /// <summary>Devuelve el dano real aplicado (ya con defensa y dano minimo).</summary>
+    public float TakeDamage(float amount)
     {
         if (!IsServer)
-            return;
+            return 0f;
 
-        stats.TakeDamage(amount);
+        return stats.TakeDamage(amount);
     }
 
     // -------------------------

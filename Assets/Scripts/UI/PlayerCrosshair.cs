@@ -32,6 +32,20 @@ public class PlayerCrosshair : NetworkBehaviour
     private Texture2D fallbackTexture;
     private bool useFallback;
     private PlayerInputController inputController;
+    private PlayerCombatController combatController;
+
+    // ---- Hit marker (la X que aparece al golpear) ----
+    private const float HitMarkerDuration = 0.28f;
+    private float hitMarkerTimer;
+    private Color hitMarkerColor = Color.white;
+
+    /// <summary>Lo dispara HitFeedback en el cliente de quien golpeo: (mato, critico).</summary>
+    public static event System.Action<bool, bool> OnLocalHit;
+
+    public static void RaiseLocalHit(bool killed, bool crit)
+    {
+        OnLocalHit?.Invoke(killed, crit);
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -41,6 +55,10 @@ public class PlayerCrosshair : NetworkBehaviour
             return;
 
         inputController = GetComponent<PlayerInputController>();
+        combatController = GetComponent<PlayerCombatController>();
+
+        OnLocalHit += HandleLocalHit;
+        EnsureTexture();
 
         InitializeCrosshair();
     }
@@ -120,6 +138,14 @@ public class PlayerCrosshair : NetworkBehaviour
     private void InitializeFallback()
     {
         useFallback = true;
+        EnsureTexture();
+    }
+
+    // La textura 1x1 tambien la usan el hit marker y la barra de carga (aunque la mira sea un prefab).
+    private void EnsureTexture()
+    {
+        if (fallbackTexture != null)
+            return;
 
         fallbackTexture = new Texture2D(
             1,
@@ -130,6 +156,15 @@ public class PlayerCrosshair : NetworkBehaviour
         fallbackTexture.SetPixel(0, 0, Color.white);
         fallbackTexture.Apply();
         fallbackTexture.hideFlags = HideFlags.HideAndDontSave;
+    }
+
+    private void HandleLocalHit(bool killed, bool crit)
+    {
+        hitMarkerTimer = HitMarkerDuration;
+
+        hitMarkerColor = killed
+            ? new Color(1f, 0.25f, 0.2f, 1f)
+            : (crit ? new Color(1f, 0.85f, 0.15f, 1f) : Color.white);
     }
 
     /// <summary>
@@ -152,7 +187,6 @@ public class PlayerCrosshair : NetworkBehaviour
 
         if (!IsSpawned ||
             !IsOwner ||
-            !useFallback ||
             fallbackTexture == null ||
             ShouldHide())
         {
@@ -167,39 +201,86 @@ public class PlayerCrosshair : NetworkBehaviour
         float centerY =
             Screen.height * 0.5f - visualOffset.y;
 
-        // Contorno negro para mantener el contraste.
-        DrawCrosshair(
-            centerX,
-            centerY,
-            Color.black,
-            lineThickness + 2f,
-            lineLength + 2f,
-            centerGap);
-
-        DrawCrosshair(
-            centerX,
-            centerY,
-            crosshairColor,
-            lineThickness,
-            lineLength,
-            centerGap);
-
-        if (drawCenterDot)
+        if (useFallback)
         {
-            DrawRect(
-                centerX - 1f,
-                centerY - 1f,
-                2f,
-                2f,
-                Color.black);
-
-            DrawRect(
+            // Contorno negro para mantener el contraste.
+            DrawCrosshair(
                 centerX,
                 centerY,
-                1f,
-                1f,
-                crosshairColor);
+                Color.black,
+                lineThickness + 2f,
+                lineLength + 2f,
+                centerGap);
+
+            DrawCrosshair(
+                centerX,
+                centerY,
+                crosshairColor,
+                lineThickness,
+                lineLength,
+                centerGap);
+
+            if (drawCenterDot)
+            {
+                DrawRect(
+                    centerX - 1f,
+                    centerY - 1f,
+                    2f,
+                    2f,
+                    Color.black);
+
+                DrawRect(
+                    centerX,
+                    centerY,
+                    1f,
+                    1f,
+                    crosshairColor);
+            }
         }
+
+        // Estos dos se dibujan siempre, sea la mira un prefab o la basica.
+        DrawHitMarker(centerX, centerY);
+        DrawChargeBar(centerX, centerY);
+    }
+
+    /// <summary>X que se abre y se desvanece al golpear (blanca, amarilla si es critico, roja si mata).</summary>
+    private void DrawHitMarker(float cx, float cy)
+    {
+        if (hitMarkerTimer <= 0f)
+            return;
+
+        float a = Mathf.Clamp01(hitMarkerTimer / HitMarkerDuration);
+        float gap = 7f + (1f - a) * 5f;
+
+        Color color = hitMarkerColor;
+        color.a = a;
+
+        Matrix4x4 previous = GUI.matrix;
+        GUIUtility.RotateAroundPivot(45f, new Vector2(cx, cy));
+
+        DrawCrosshair(cx, cy, new Color(0f, 0f, 0f, a), 4f, 10f, gap);
+        DrawCrosshair(cx, cy, color, 2f, 8f, gap);
+
+        GUI.matrix = previous;
+    }
+
+    /// <summary>Barra bajo la mira: cuanto falta para que el click sostenido sea ataque pesado.</summary>
+    private void DrawChargeBar(float cx, float cy)
+    {
+        float progress = combatController != null ? combatController.HeavyChargeProgress : 0f;
+
+        // No aparece en un click rapido, solo cuando de verdad estas cargando.
+        if (progress <= 0.12f)
+            return;
+
+        const float width = 46f;
+        const float height = 5f;
+
+        float x = cx - width * 0.5f;
+        float y = cy + 28f;
+
+        DrawRect(x - 1f, y - 1f, width + 2f, height + 2f, new Color(0f, 0f, 0f, 0.7f));
+        DrawRect(x, y, width * progress, height, Color.Lerp(Color.white, new Color(1f, 0.55f, 0.1f, 1f), progress));
     }
 
     private void DrawCrosshair(
@@ -258,6 +339,9 @@ public class PlayerCrosshair : NetworkBehaviour
 
     private void Update()
     {
+        if (hitMarkerTimer > 0f)
+            hitMarkerTimer -= Time.unscaledDeltaTime;
+
         // Mira basada en prefab (Canvas): se oculta igual que la basica.
         if (IsOwner && crosshairImage != null)
             crosshairImage.enabled = !ShouldHide();
@@ -265,6 +349,8 @@ public class PlayerCrosshair : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        OnLocalHit -= HandleLocalHit;
+
         if (crosshairInstance != null)
         {
             Destroy(crosshairInstance);

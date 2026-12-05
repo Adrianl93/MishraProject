@@ -35,7 +35,7 @@ MonoBehaviour:
   - stat: 2
     percentPerLevel: 0.04
   attackType: 2
-  attackCooldown: 2
+  attackCooldown: 2.5
   heavyAttackCooldown: 4
   specialAttackCooldown: 8
   hasHeavyAttack: 1

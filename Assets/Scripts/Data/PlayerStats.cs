@@ -18,7 +18,8 @@ public class PlayerStats : CharacterStats
     public int Experience { get; private set; }
     public int ExperienceRequired { get; private set; }
 
-    private float experienceGrowthFactor = 1.25f;
+    // Antes 1.5. Menor = se sube de nivel con mas facilidad (100 * factor^(nivel-1)).
+    private float experienceGrowthFactor = 1.35f;
     private int baseExperienceRequired = 100;
 
     // =========================

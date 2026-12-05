@@ -192,6 +192,22 @@ public class Enemy : Character
     // COMBAT
     // =========================================================
 
+    /// <summary>Datos del enemigo (cooldowns, etc.). null si el prefab usa otro tipo de CharacterData.</summary>
+    public EnemyData Data => characterData as EnemyData;
+
+    /// <summary>Solo servidor: reproduce la animacion de ataque en todos los clientes.</summary>
+    public void PlayAttackAnimation(AttackAnimKind kind)
+    {
+        if (IsServer && animationController != null)
+            animationController.PlayAttack(kind);
+    }
+
+    /// <summary>Segundos entre que arranca la animacion y el golpe efectivo (ver CombatController).</summary>
+    public float GetAttackWindup(AttackAnimKind kind)
+    {
+        return combatController != null ? combatController.GetAttackWindup(kind) : 0.3f;
+    }
+
     public override void OnAttackPressed()
     {
         // Todos los estados de ataque de la IA (melee y a distancia) pasan por aca,
