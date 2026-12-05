@@ -21,7 +21,7 @@ public class GoblinAttackState : EnemyStateAttack
     private float originalSpeed;
 
     public GoblinAttackState(Enemy enemy, GoblinAIController ai)
-        : base(enemy, ai, attackCooldown: 0.8f)
+        : base(enemy, ai, attackCooldown: CooldownFromData(enemy, 0.8f))
     {
         this.controller = ai;
         this.agent = ai.Agent;
@@ -37,7 +37,7 @@ public class GoblinAttackState : EnemyStateAttack
         isFeinting = false;
 
         originalSpeed = agent.speed;
-        agent.speed *= 1.4f;
+        agent.speed *= 1.2f;   // antes x1.4: con el agente a 15 llegaba a 21 m/s, mas rapido que el jugador corriendo
         agent.angularSpeed = 360f;
 
         Debug.Log($"[{enemy.name}] Goblin Attack ENTER");

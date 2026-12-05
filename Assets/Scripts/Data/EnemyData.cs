@@ -63,6 +63,15 @@ public class EnemyData : CharacterData
     [SerializeField] private float preferredCombatDistance = 8f;
     [SerializeField] private GameObject projectilePrefab;
 
+    [Tooltip("Segundos desde que arranca la animacion de ataque hasta que sale el proyectil. " +
+             "0 = usar el 'Momento del impacto' del clip (o el valor por defecto del CombatController). " +
+             "Subilo si el proyectil sale ANTES que el gesto, bajalo si sale despues.")]
+    [SerializeField] private float rangedWindup = 0f;
+
+    [Tooltip("Cooldown propio de los ataques a distancia (Archer / Mage). 0 = usar Attack Cooldown. " +
+             "Nunca baja de Ranged Windup + 0.25s, para que un disparo no pise al anterior.")]
+    [SerializeField] private float rangedAttackCooldown = 0f;
+
     public IReadOnlyList<EnemyLevelScalingEntry> LevelScaling => levelScaling;
     public EnemyAttackType AttackType => attackType;
     public float AttackCooldown => attackCooldown;
@@ -77,4 +86,6 @@ public class EnemyData : CharacterData
     public List<EnemyStrategyType> AvailableStrategies => availableStrategies;
     public float PreferredCombatDistance => preferredCombatDistance;
     public GameObject ProjectilePrefab => projectilePrefab;
+    public float RangedWindup => rangedWindup;
+    public float RangedAttackCooldown => rangedAttackCooldown;
 }

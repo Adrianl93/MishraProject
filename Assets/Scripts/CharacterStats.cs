@@ -43,6 +43,9 @@ public class CharacterStats
     public float CurrentStamina { get; protected set; }
     public float LastDamageTime { get; private set; }
 
+    /// <summary>Ultima vez que se gasto stamina (la regeneracion espera un poco despues).</summary>
+    public float LastStaminaUseTime { get; private set; } = -100f;
+
     // =========================
     // CONSTRUCTOR
     // =========================
@@ -170,11 +173,20 @@ public class CharacterStats
     // HEALTH SYSTEM
     // =========================
 
-    public void TakeDamage(float amount)
+    /// <summary>
+    /// Aplica el dano (resta la defensa, con un minimo de CombatRules.MinDamageFraction del golpe)
+    /// y devuelve el dano real que se aplico.
+    /// </summary>
+    public float TakeDamage(float amount)
     {
-        float finalDamage = Mathf.Max(amount - Defense.Value, 0);
+        float reduced = amount - Defense.Value;
+        float floor = amount * CombatRules.MinDamageFraction;
+        float finalDamage = Mathf.Max(Mathf.Max(reduced, floor), 0f);
+
         LastDamageTime = Time.time;
         SetHealth(CurrentHealth - finalDamage);
+
+        return finalDamage;
     }
 
     public void Heal(float amount)
@@ -229,6 +241,7 @@ public class CharacterStats
             return false;
 
         SetStamina(CurrentStamina - amount);
+        LastStaminaUseTime = Time.time;
         return true;
     }
 

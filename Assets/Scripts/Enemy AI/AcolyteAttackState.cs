@@ -13,7 +13,7 @@ public class AcolyteAttackState : EnemyStateAttack
     private float repositionInterval = 2f;
 
     public AcolyteAttackState(Enemy enemy, AcolyteAIController ai)
-        : base(enemy, ai, attackCooldown: 2.5f)
+        : base(enemy, ai, attackCooldown: CooldownFromData(enemy, 2.5f))
     {
         acolyteAI = ai;
     }
@@ -78,6 +78,24 @@ public class AcolyteAttackState : EnemyStateAttack
     }
 
     protected override void PerformAttack()
+    {
+        if (!enemy.IsServer) return;
+        if (ai.CurrentTarget == null) return;
+
+        // Sin proyectil: el ataque basico pasa por CombatController (que ya tiene su windup).
+        if (acolyteAI.SpellPrefab == null)
+        {
+            FireProjectileNow();
+            return;
+        }
+
+        // Con proyectil: antes salia sin animacion y al instante. Ahora se reproduce el ataque
+        // y el proyectil sale en el momento del impacto.
+        float windup = BeginAttackWindup(AttackAnimKind.Light);
+        RunAfterWindup(windup, FireProjectileNow);
+    }
+
+    private void FireProjectileNow()
     {
         if (!enemy.IsServer) return;
         if (ai.CurrentTarget == null) return;

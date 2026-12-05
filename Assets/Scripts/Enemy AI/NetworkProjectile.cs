@@ -108,7 +108,8 @@ public class NetworkProjectile : NetworkBehaviour
             return;
 
         // Flecha explosiva: detona al chocar con cualquier superficie sólida.   // <-- NUEVO
-        if (explosionRadius > 0f && !hasHit && CheckSurfaceImpact(previousPosition))
+        // Todo proyectil se detiene contra la geometria (antes solo los explosivos: el resto atravesaba paredes).
+        if (!hasHit && CheckSurfaceImpact(previousPosition))
             return;
 
         timer += Time.deltaTime;
@@ -144,6 +145,11 @@ public class NetworkProjectile : NetworkBehaviour
             return;
 
         if (target == owner)
+            return;
+
+        // Enemigos no se danan entre si; fuego amigo de jugadores: CombatRules.PlayerFriendlyFire.
+        // El proyectil sigue de largo (no se consume contra un aliado).
+        if (!CombatRules.CanDamage(owner, target))
             return;
 
         DamageReceiver receiver =
@@ -256,6 +262,11 @@ public class NetworkProjectile : NetworkBehaviour
             if (hit.collider.GetComponentInParent<Character>() != null)
                 continue;
 
+            // Drops en el suelo y otros proyectiles no frenan el tiro.
+            if (hit.collider.GetComponentInParent<ItemPickup>() != null ||
+                hit.collider.GetComponentInParent<NetworkProjectile>() != null)
+                continue;
+
             if (!found || hit.distance < best.distance)
             {
                 best = hit;
@@ -269,7 +280,8 @@ public class NetworkProjectile : NetworkBehaviour
         hasHit = true;
 
         // Se separa un poco de la superficie para que el área no quede medio enterrada.
-        ExplodeAt(best.point + best.normal * 0.1f, null);
+        if (explosionRadius > 0f)
+            ExplodeAt(best.point + best.normal * 0.1f, null);
         Despawn();
 
         return true;

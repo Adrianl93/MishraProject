@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Unity.Netcode;
@@ -29,10 +30,24 @@ public class PlayerCombatController : NetworkBehaviour
     [SerializeField] private float sphereCastRadius = 0.8f;
     [SerializeField] private LayerMask enemyLayer;
 
+    [Tooltip("Cuantos enemigos puede golpear a la vez un ataque melee basico (1 = como antes, uno solo).")]
+    [SerializeField, Min(1)] private int maxMeleeTargets = 3;
+
+    [Header("Input")]
+    [Tooltip("Si pulsas atacar un instante antes de que termine el golpe anterior, el ataque se guarda " +
+             "y sale solo en cuanto se puede. 0 = desactivado.")]
+    [SerializeField] private float attackBufferSeconds = 0.25f;
+
     private float holdTimer;
     private bool isHoldingAttack;
     private bool heavyTriggered;
     private float nextAttackTime;
+
+    // Ataque guardado por el buffer de input (solo servidor).
+    private bool hasBufferedAttack;
+    private bool bufferedHeavy;
+    private Vector3 bufferedAim;
+    private float bufferedUntil;
 
     // Ultima direccion de apunte (camara) usada por un ataque; la usa el movimiento para girar al personaje.
     private Vector3 currentAim = Vector3.forward;
@@ -44,6 +59,23 @@ public class PlayerCombatController : NetworkBehaviour
     private readonly NetworkVariable<double> specialReadyAt = new NetworkVariable<double>(0d);
     private readonly NetworkVariable<float> specialCooldownTotal = new NetworkVariable<float>(0f);
     private Coroutine barrageRoutine;
+
+    /// <summary>
+    /// 0..1: cuanto falta para que el click sostenido se convierta en ataque pesado.
+    /// Lo lee PlayerCrosshair para dibujar la barra de carga (solo el dueno).
+    /// </summary>
+    public float HeavyChargeProgress
+    {
+        get
+        {
+            if (!IsOwner || !isHoldingAttack || heavyTriggered)
+                return 0f;
+
+            float threshold = GetEffectiveHoldThreshold();
+
+            return threshold <= 0f ? 0f : Mathf.Clamp01(holdTimer / threshold);
+        }
+    }
 
     public void Initialize(Player player)
     {
@@ -281,7 +313,11 @@ public class PlayerCombatController : NetworkBehaviour
     private void PerformAttack(bool heavy, Vector3 aimDirection)
     {
         if (!CanAttackNow())
+        {
+            // Pulsaste un instante antes de que termine el golpe anterior: se guarda y sale solo.
+            TryBufferAttack(heavy, aimDirection);
             return;
+        }
 
         aimDirection = NormalizeAim(aimDirection);
 
@@ -291,10 +327,7 @@ public class PlayerCombatController : NetworkBehaviour
         bool isRanged = weapon != null && weapon.IsRanged;
 
         // El ataque comienza aunque no exista un enemigo.
-        // El target solo es necesario para aplicar daño melee.
-        Character target = isRanged
-            ? null
-            : FindMeleeTarget(aimDirection);
+        // Los blancos melee se buscan recien en el momento del impacto.
 
         if (weapon != null && weapon.IsMagic)
         {
@@ -335,10 +368,8 @@ public class PlayerCombatController : NetworkBehaviour
 
         PlayAttackFeedback(kind);
 
-        // El efecto (daño o proyectil) se aplica en el momento del impacto de la
-        // animacion y no en el click: sin esto el golpe llegaba al arrancar el
-        // movimiento, mucho antes de que el arma conectara. El tiempo se configura
-        // por clip en el Animation Set (Momento del impacto). 0 = al instante.
+        // El efecto (dano o proyectil) se aplica en el momento del impacto de la animacion.
+        // El tiempo se configura por clip en el Animation Set (Momento del impacto). 0 = al instante.
         float hitDelay = anim != null ? anim.GetAttackHitDelay(kind) : 0f;
 
         // Se capturan ahora: el arma equipada puede cambiar durante la espera.
@@ -348,7 +379,7 @@ public class PlayerCombatController : NetworkBehaviour
         if (hitDelay <= 0f)
         {
             ApplyBasicAttack(
-                behavior, heavy, heavyMultiplier, isRanged, aimDirection, target);
+                behavior, heavy, heavyMultiplier, isRanged, aimDirection);
             return;
         }
 
@@ -369,14 +400,8 @@ public class PlayerCombatController : NetworkBehaviour
         if (player == null || player.IsDead())
             yield break;
 
-        // Mismo criterio que la hoja del Guerrero: el blanco se busca recien ahora,
-        // cuenta quien este al alcance y en el arco en el momento del impacto.
-        Character target = isRanged
-            ? null
-            : FindMeleeTarget(aimDirection);
-
         ApplyBasicAttack(
-            behavior, heavy, heavyMultiplier, isRanged, aimDirection, target);
+            behavior, heavy, heavyMultiplier, isRanged, aimDirection);
     }
 
     private void ApplyBasicAttack(
@@ -384,10 +409,9 @@ public class PlayerCombatController : NetworkBehaviour
         bool heavy,
         float heavyMultiplier,
         bool isRanged,
-        Vector3 aimDirection,
-        Character target)
+        Vector3 aimDirection)
     {
-        // Ranged: dispara incluso si target es null.
+        // Ranged: dispara incluso si no hay nadie delante.
         if (isRanged)
         {
             if (behavior is IAimedWeaponBehavior aimedBehavior)
@@ -409,19 +433,27 @@ public class PlayerCombatController : NetworkBehaviour
             return;
         }
 
-        // Melee: sin blanco válido, el golpe falla pero se ejecuta.
-        if (target == null)
-            return;
+        // Melee: golpea a todos los enemigos al alcance y al frente (hasta maxMeleeTargets).
+        // Sin blancos validos el golpe falla, pero la animacion ya se vio.
+        List<Character> targets = FindMeleeTargets(aimDirection, maxMeleeTargets);
 
-        if (heavy)
-            behavior.PerformHeavyAttack(
-                player, target, heavyMultiplier);
-        else
-            behavior.PerformAttack(player, target);
+        foreach (Character target in targets)
+        {
+            if (target == null)
+                continue;
 
-        Debug.Log(
-            $"[PlayerCombat] ATTACK {player.name} -> {target.name} " +
-            $"| Heavy:{heavy}");
+            if (heavy)
+                behavior.PerformHeavyAttack(player, target, heavyMultiplier);
+            else
+                behavior.PerformAttack(player, target);
+        }
+
+        if (targets.Count > 0)
+        {
+            Debug.Log(
+                $"[PlayerCombat] ATTACK {player.name} -> {targets.Count} blanco(s) " +
+                $"| Heavy:{heavy}");
+        }
     }
 
     // =========================================================
@@ -891,6 +923,20 @@ public class PlayerCombatController : NetworkBehaviour
         if (!IsServer || !IsSpawned || player == null)
             return;
 
+        // Buffer de input: el ataque guardado sale en cuanto termina el cooldown.
+        if (hasBufferedAttack)
+        {
+            if (player.IsDead() || Time.time > bufferedUntil)
+            {
+                hasBufferedAttack = false;
+            }
+            else if (Time.time >= nextAttackTime)
+            {
+                hasBufferedAttack = false;
+                PerformAttack(bufferedHeavy, bufferedAim);
+            }
+        }
+
         if (Time.time < nextPassiveCheck)
             return;
 
@@ -915,95 +961,36 @@ public class PlayerCombatController : NetworkBehaviour
 
     private Character FindMeleeTarget(Vector3 aimDirection)
     {
-        float range = stats.AttackRange.Value;
+        List<Character> found = FindMeleeTargets(aimDirection, 1);
 
-        if (range <= 0f)
-            return null;
-
-        Vector3 origin =
-            player.transform.position + Vector3.up;
-
-        Collider[] hits = Physics.OverlapSphere(
-            player.transform.position,
-            range,
-            enemyLayer,
-            QueryTriggerInteraction.Collide);
-
-        Character bestTarget = null;
-        float bestScore = float.MaxValue;
-
-        foreach (Collider hit in hits)
-        {
-            Character candidate =
-                hit.GetComponentInParent<Character>();
-
-            if (candidate == null ||
-                candidate == player ||
-                candidate.GetStats() == null ||
-                candidate.GetStats().CurrentHealth <= 0)
-            {
-                continue;
-            }
-
-            Vector3 targetPosition =
-                candidate.transform.position + Vector3.up;
-
-            Vector3 toTarget = targetPosition - origin;
-            float distance = toTarget.magnitude;
-
-            if (distance > range || distance <= 0.001f)
-                continue;
-
-            float angle = Vector3.Angle(
-                aimDirection, toTarget / distance);
-
-            if (angle > attackConeAngle)
-                continue;
-
-            // Comprobar que el golpe alcanza al candidato y no
-            // atraviesa un obstáculo antes de llegar a él.
-            if (!ValidateMeleeHit(candidate, origin, toTarget, distance))
-                continue;
-
-            float score = angle * 2f + distance;
-
-            if (score < bestScore)
-            {
-                bestScore = score;
-                bestTarget = candidate;
-            }
-        }
-
-        return bestTarget;
+        return found.Count > 0 ? found[0] : null;
     }
 
-    private bool ValidateMeleeHit(
-        Character target,
-        Vector3 origin,
-        Vector3 toTarget,
-        float distance)
+    /// <summary>
+    /// Enemigos al alcance y dentro del arco frontal, del mejor al peor.
+    /// Distancia al punto mas cercano del collider, sin SphereCast (fallaba a quemarropa) y con
+    /// comprobacion de que no haya una pared en el medio. Ver CombatUtil.
+    /// </summary>
+    private List<Character> FindMeleeTargets(Vector3 aimDirection, int maxTargets)
     {
-        if (!Physics.SphereCast(
+        Vector3 origin = player.transform.position + Vector3.up;
+
+        return CombatUtil.FindMeleeTargets(
+            player,
             origin,
-            sphereCastRadius,
-            toTarget.normalized,
-            out RaycastHit hit,
-            distance + 0.1f,
+            aimDirection,
+            stats.AttackRange.Value,
+            attackConeAngle,
             enemyLayer,
-            QueryTriggerInteraction.Collide))
-        {
-            return false;
-        }
-
-        Character hitCharacter =
-            hit.collider.GetComponentInParent<Character>();
-
-        return hitCharacter == target;
+            maxTargets);
     }
 
     private Vector3 NormalizeAim(Vector3 direction)
     {
-        if (direction.sqrMagnitude < 0.001f)
+        // NaN, infinito o casi cero (la direccion la manda el cliente): se usa hacia donde mira el personaje.
+        float sqr = direction.sqrMagnitude;
+
+        if (!(sqr >= 0.001f) || float.IsInfinity(sqr))
             return player.transform.forward;
 
         return direction.normalized;
@@ -1012,6 +999,26 @@ public class PlayerCombatController : NetworkBehaviour
     // =========================================================
     // ANIMATION / COOLDOWN
     // =========================================================
+
+    private void TryBufferAttack(bool heavy, Vector3 aimDirection)
+    {
+        if (!IsServer || player == null || player.IsDead())
+            return;
+
+        if (attackBufferSeconds <= 0f)
+            return;
+
+        // Solo se guarda si el cooldown esta por terminar (no si falta mucho, ej. durante la rafaga).
+        float remaining = nextAttackTime - Time.time;
+
+        if (remaining <= 0f || remaining > attackBufferSeconds)
+            return;
+
+        hasBufferedAttack = true;
+        bufferedHeavy = heavy;
+        bufferedAim = aimDirection;
+        bufferedUntil = nextAttackTime + 0.05f;
+    }
 
     private bool CanAttackNow()
     {

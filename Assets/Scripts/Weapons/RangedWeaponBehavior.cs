@@ -55,8 +55,7 @@ public class RangedWeaponBehavior :
         if (weapon == null || target == null)
             return;
 
-        if (!attacker.UseMana(weapon.ManaCost))
-            return;
+        // El mana ya lo cobra quien lanza el especial (PlayerCombatController).
 
         SpawnProjectile(
             weapon.GetSpecialProjectile(),

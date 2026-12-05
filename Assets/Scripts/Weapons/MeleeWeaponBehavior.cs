@@ -28,7 +28,7 @@ public class MeleeWeaponBehavior : IWeaponBehavior
             attacker.GetStats().Attack.Value * multiplier;
 
         target.GetComponent<DamageReceiver>()
-            ?.TakeDamage(damage, attacker);
+            ?.TakeDamage(damage, attacker, heavy: true);
     }
 
     public void PerformSpecialAttack(
@@ -38,8 +38,8 @@ public class MeleeWeaponBehavior : IWeaponBehavior
         if (weapon == null)
             return;
 
-        if (!attacker.UseMana(weapon.ManaCost))
-            return;
+        // El mana ya lo cobra quien lanza el especial (PlayerCombatController): cobrarlo aca tambien
+        // lo descontaba dos veces.
 
         float damage =
             attacker.GetStats().Attack.Value *

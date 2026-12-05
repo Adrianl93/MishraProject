@@ -147,7 +147,8 @@ public static class SpecialAbilityEffects
         return candidate != null
             && candidate != caster
             && candidate.GetStats() != null
-            && candidate.GetStats().CurrentHealth > 0f;
+            && candidate.GetStats().CurrentHealth > 0f
+            && CombatRules.CanDamage(caster, candidate);   // enemigos no se danan entre si; fuego amigo de jugadores: ver CombatRules
     }
 
     /// <summary>Proyecta una dirección al plano horizontal. Si queda vacía usa el fallback.</summary>
