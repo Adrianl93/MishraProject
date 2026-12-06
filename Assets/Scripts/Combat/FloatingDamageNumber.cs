@@ -8,6 +8,7 @@ public class FloatingDamageNumber : MonoBehaviour
 {
     private TextMeshPro text;
     private Color baseColor;
+    private Color outlineColor;
     private Vector3 velocity;
     private float age;
     private float lifetime;
@@ -21,12 +22,12 @@ public class FloatingDamageNumber : MonoBehaviour
         text.alignment = TextAlignmentOptions.Center;
         text.fontStyle = FontStyles.Bold;
         text.sortingOrder = 200;
-        text.outlineWidth = 0.22f;
+        text.outlineWidth = 0.32f;                       // grosor del contorno (0 = sin contorno)
         text.outlineColor = new Color32(0, 0, 0, 255);
         text.raycastTarget = false;
     }
 
-    public void Begin(Vector3 position, string value, Color color, float size, float seconds)
+    public void Begin(Vector3 position, string value, Color color, Color outline, float size, float seconds)
     {
         transform.position = position;
         transform.localScale = Vector3.one;
@@ -34,8 +35,10 @@ public class FloatingDamageNumber : MonoBehaviour
         text.text = value;
         text.fontSize = size;
         text.color = color;
+        text.outlineColor = outline;
 
         baseColor = color;
+        outlineColor = outline;
         baseScale = 1f;
         age = 0f;
         lifetime = Mathf.Max(0.2f, seconds);
@@ -63,6 +66,9 @@ public class FloatingDamageNumber : MonoBehaviour
         // Se desvanece en el ultimo tramo.
         float alpha = t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f;
         text.color = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);
+
+        // El contorno tambien se desvanece (si no, queda una sombra negra cuando el numero ya se apago).
+        text.outlineColor = new Color(outlineColor.r, outlineColor.g, outlineColor.b, alpha);
 
         Camera cam = Camera.main;
 

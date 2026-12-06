@@ -223,6 +223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
+  feedbackExtraHeight: 4.5
 --- !u!114 &2942199407212647012
 MonoBehaviour:
   m_ObjectHideFlags: 0

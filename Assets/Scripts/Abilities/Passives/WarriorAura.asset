@@ -16,7 +16,7 @@ MonoBehaviour:
   radius: 5
   affectAllies: 1
   armorEnabled: 1
-  armorBonus: 5
+  armorBonus: 3
   damageEnabled: 0
   damageBonusPercent: 0.15
   showVisual: 1

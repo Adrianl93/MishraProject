@@ -324,6 +324,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3525824421
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (3)
@@ -459,6 +463,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2526509979
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -877,6 +885,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 534166045
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (5)
@@ -1163,6 +1175,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 771365000
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01
@@ -1382,6 +1398,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3042692679
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1734,6 +1754,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3029596629
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (9)
@@ -1910,6 +1934,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2763560966
       objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
+      objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 133.16269
@@ -2081,6 +2109,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2274919855
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 38.388733
@@ -2205,6 +2237,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4258713655
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2381,6 +2417,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 668172278
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3159,6 +3199,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1487925272
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3509,6 +3553,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4192756421
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5112,6 +5160,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2068077718
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (8)
@@ -5347,6 +5399,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2553277307
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (1)
@@ -5483,6 +5539,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3610747273
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01
@@ -5549,6 +5609,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 678719908
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (5)
@@ -5614,6 +5678,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2255113340
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -6360,6 +6428,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1513787906
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8435,6 +8507,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2914292469
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (15)
@@ -8604,6 +8680,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3155574347
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8851,6 +8931,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 102457691
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8946,6 +9030,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2050816866
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9111,6 +9199,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3673259866
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (7)
@@ -9140,6 +9232,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1730595557
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9242,6 +9338,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3775330102
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -9346,6 +9446,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3800352388
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9705,6 +9809,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 174124884
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10342,6 +10450,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4027803852
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (5)
@@ -10460,6 +10572,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1496562127
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10669,6 +10785,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3118418925
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11308,6 +11428,10 @@ PrefabInstance:
     - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1379726198
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
       objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12125,6 +12249,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2437199349
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (6)
@@ -12194,6 +12322,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2795537354
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12327,6 +12459,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3324633767
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (11)
@@ -12454,6 +12590,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2653068837
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -168.19806
@@ -12519,6 +12659,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1364001758
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12625,6 +12769,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4167396819
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12758,6 +12906,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4247511631
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01
@@ -12827,6 +12979,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 477613269
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12993,6 +13149,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 598884087
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13319,6 +13479,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2403687205
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -14632,6 +14796,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 722659073
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14657,6 +14825,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 320705120
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14723,6 +14895,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 295174550
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14852,6 +15028,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 34643838
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 102.6803
@@ -14953,6 +15133,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1312363859
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -15091,6 +15275,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3760803603
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -17945,6 +18133,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1900310831
       objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
+      objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -311.4773
@@ -18231,6 +18423,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3681481884
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (2)
@@ -18484,6 +18680,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3588550227
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -126.85718
@@ -18549,6 +18749,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 731299184
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18854,6 +19058,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3081067473
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (7)
@@ -19048,6 +19256,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 880610572
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 129.90112
@@ -19113,6 +19325,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3748091338
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19893,6 +20109,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3870213292
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (3)
@@ -20458,6 +20678,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2310847202
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20553,6 +20777,10 @@ PrefabInstance:
     - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2094131071
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
       objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20663,6 +20891,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1735795153
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21015,6 +21247,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2226111411
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -21412,6 +21648,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1128045128
       objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
+      objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 104.35971
@@ -21554,6 +21794,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 960921739
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (1)
@@ -21673,6 +21917,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 696126454
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21984,6 +22232,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 231079385
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -22423,6 +22675,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1617514188
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23123,6 +23379,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4183572022
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.72351
@@ -23472,6 +23732,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 691603686
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 53.68878
@@ -23573,6 +23837,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2552725850
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -24500,6 +24768,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4251792605
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (1)
@@ -24748,6 +25020,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 859011519
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24921,6 +25197,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2617262511
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25572,6 +25852,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 52372785
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (9)
@@ -25785,6 +26069,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4175342009
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -27869,6 +28157,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1000089226
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -498.6713
@@ -28040,6 +28332,10 @@ PrefabInstance:
     - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2927488165
+      objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
       objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28559,6 +28855,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3434192295
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (6)
@@ -28796,6 +29096,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2738193829
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (12)
@@ -28825,6 +29129,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3380498078
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28891,6 +29199,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4260078593
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28994,6 +29306,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2056412250
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (8)
@@ -29059,6 +29375,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1902402369
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -29276,6 +29596,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 4013388206
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (6)
@@ -29488,6 +29812,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2776356662
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30528,6 +30856,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1683355990
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -670.24176
@@ -31011,6 +31343,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 12159590
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31300,6 +31636,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1824062871
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (4)
@@ -31329,6 +31669,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1249024039
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31935,6 +32279,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1580152292
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -731.2044
@@ -32037,6 +32385,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 272716832
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (3)
@@ -32102,6 +32454,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3508352660
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -32485,6 +32841,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1988081707
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -33703,6 +34063,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2089530112
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (2)
@@ -33853,6 +34217,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2104047931
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -34037,6 +34405,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2498367658
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -251.46454
@@ -34102,6 +34474,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3643637576
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34204,6 +34580,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 275057283
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -34594,6 +34974,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1357194268
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35026,6 +35410,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 969225776
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -35695,6 +36083,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2835939117
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35833,6 +36225,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1425980934
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (4)
@@ -35969,6 +36365,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3834784771
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36030,6 +36430,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 4282121634
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -36134,6 +36538,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 678489255
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -36311,6 +36719,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2616565211
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 133.40155
@@ -36412,6 +36824,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 21319004
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -36584,6 +37000,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2113866724
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: 171.3092
@@ -36685,6 +37105,10 @@ PrefabInstance:
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2823159651
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
       objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
@@ -36789,6 +37213,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3972371926
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -37559,6 +37987,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1798328562
       objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
+      objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -270.195
@@ -37804,6 +38236,10 @@ PrefabInstance:
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2402590665
+      objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38789,6 +39225,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2947477955
       objectReference: {fileID: 0}
+    - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 9956142
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39671,6 +40111,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1221441408
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -706.1854
@@ -39867,6 +40311,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1388452366
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (3)
@@ -39966,6 +40414,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2220343542
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -40186,6 +40638,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 3436155413
       objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
+      objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
       value: -190.14429
@@ -40321,6 +40777,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2306500472
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -40647,6 +41107,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1501360858
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (14)
@@ -40676,6 +41140,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 166900918
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -40812,6 +41280,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2250191838
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -41522,6 +41994,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 950865973
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (2)
@@ -41621,6 +42097,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 3005465047
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42043,6 +42523,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1504767932
       objectReference: {fileID: 0}
+    - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 47287656
+      objectReference: {fileID: 0}
     - target: {fileID: 3162962425411275866, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 148.90903
@@ -42351,6 +42835,10 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1067431704
       objectReference: {fileID: 0}
+    - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 1266744874
+      objectReference: {fileID: 0}
     - target: {fileID: 8832066277030809450, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: m_Name
       value: Slime_Spawn_01 (11)
@@ -42614,6 +43102,10 @@ PrefabInstance:
     - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 1433637481
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230983092413554696, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 409118174
       objectReference: {fileID: 0}
     - target: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
       propertyPath: m_LocalPosition.x

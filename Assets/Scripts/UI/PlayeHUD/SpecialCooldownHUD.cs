@@ -28,6 +28,10 @@ public class SpecialCooldownHUD : MonoBehaviour
     private const float BorderSize = 3f;
     private const float FlashSeconds = 0.4f;
 
+    // ---- Indicador del costo de mana (el texto "X mana" bajo el cuadro) ----
+    private const float CostFontSize = 28f;     // antes 16
+    private const float CostOutline = 0.25f;    // contorno oscuro para que se lea sobre cualquier fondo (0 = sin contorno)
+
     private enum State { Locked = 0, Cooldown = 1, NoMana = 2, Ready = 3 }
 
     private static SpecialCooldownHUD instance;
@@ -144,12 +148,18 @@ public class SpecialCooldownHUD : MonoBehaviour
         nr.anchoredPosition = new Vector2(0f, 4f);
         nr.sizeDelta = new Vector2(260f, 24f);
 
-        costText = MakeText("Cost", panel.transform, 16f, FontStyles.Normal);
+        costText = MakeText("Cost", panel.transform, CostFontSize, FontStyles.Bold);
         var cr = costText.rectTransform;
         cr.anchorMin = cr.anchorMax = new Vector2(0.5f, 0f);
         cr.pivot = new Vector2(0.5f, 1f);
-        cr.anchoredPosition = new Vector2(0f, -4f);
-        cr.sizeDelta = new Vector2(200f, 22f);
+        cr.anchoredPosition = new Vector2(0f, -6f);
+        cr.sizeDelta = new Vector2(300f, 38f);
+
+        if (CostOutline > 0f)
+        {
+            costText.outlineWidth = CostOutline;
+            costText.outlineColor = new Color32(0, 0, 0, 255);
+        }
 
         panel.SetActive(false);                             // se muestra en Update si la clase tiene especial
     }
@@ -301,7 +311,7 @@ public class SpecialCooldownHUD : MonoBehaviour
         if (!Mathf.Approximately(manaCost, lastManaCost))
         {
             lastManaCost = manaCost;
-            costText.text = manaCost > 0f ? manaCost.ToString("0.#") + " maná" : "";
+            costText.text = manaCost > 0f ? manaCost.ToString("0.#") + " MANÁ" : "";
             costText.color = cMana;
         }
 

@@ -17,7 +17,7 @@ MonoBehaviour:
   hitDelay: 0.12
   damageLayers:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 64
   bladeLength: 8
   bladeWidth: 0.5
   sweepAngle: 140
