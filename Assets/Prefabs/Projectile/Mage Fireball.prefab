@@ -4852,7 +4852,7 @@ GameObject:
   - component: {fileID: 50772305752279059}
   - component: {fileID: 4864045807606818283}
   m_Layer: 0
-  m_Name: Fireball
+  m_Name: Mage Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
