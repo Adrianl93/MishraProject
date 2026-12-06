@@ -366,11 +366,14 @@ public class PlayerCombatController : NetworkBehaviour
         AttackAnimKind kind =
             heavy ? AttackAnimKind.Heavy : AttackAnimKind.Light;
 
-        PlayAttackFeedback(kind);
-
         // El efecto (dano o proyectil) se aplica en el momento del impacto de la animacion.
         // El tiempo se configura por clip en el Animation Set (Momento del impacto). 0 = al instante.
         float hitDelay = anim != null ? anim.GetAttackHitDelay(kind) : 0f;
+
+        // El cooldown nunca termina antes del impacto (mas un margen): si no, un segundo click
+        // reiniciaba la animacion y cancelaba el gesto mientras el proyectil/dano igual salia despues.
+        // Con 'Momento del impacto' en 0 (como el Hunter hoy) no cambia nada.
+        PlayAttackFeedback(kind, hitDelay > 0f ? hitDelay + 0.15f : 0f);
 
         // Se capturan ahora: el arma equipada puede cambiar durante la espera.
         IWeaponBehavior behavior = GetCurrentBehavior();
@@ -1028,7 +1031,8 @@ public class PlayerCombatController : NetworkBehaviour
                Time.time >= nextAttackTime;
     }
 
-    private void PlayAttackFeedback(AttackAnimKind kind)
+    // minSwingSeconds > 0: el cooldown no baja de ese valor (se usa para cubrir hasta el impacto).
+    private void PlayAttackFeedback(AttackAnimKind kind, float minSwingSeconds = 0f)
     {
         WeaponData weapon = GetCurrentWeapon();
 
@@ -1037,7 +1041,7 @@ public class PlayerCombatController : NetworkBehaviour
                 ? weapon.AttackSpeed
                 : 1f;
 
-        float swingSeconds = 1f / attackSpeed;
+        float swingSeconds = Mathf.Max(1f / attackSpeed, minSwingSeconds);
         nextAttackTime = Time.time + swingSeconds;
 
         // El personaje no puede seguir corriendo a toda velocidad mientras balancea el arma:

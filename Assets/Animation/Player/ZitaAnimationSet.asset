@@ -48,8 +48,8 @@ MonoBehaviour:
       hit: {fileID: 0}
       death: {fileID: 0}
       revive: {fileID: 0}
-  - label: Grimore
-    weaponTypes: 06000000
+  - label: Staff
+    weaponTypes: 04000000
     clips:
       idle: {fileID: 0}
       walk: {fileID: 0}
@@ -57,11 +57,11 @@ MonoBehaviour:
       jump: {fileID: 0}
       fall: {fileID: 0}
       land: {fileID: 0}
-      attackLight: {fileID: -3801794267435671854, guid: ada80ba2b6b9ce4449ee6b3c7d90cde7, type: 3}
-      attackHeavy: {fileID: 1774411942259946656, guid: ada80ba2b6b9ce4449ee6b3c7d90cde7, type: 3}
+      attackLight: {fileID: 1774411942259946656, guid: ada80ba2b6b9ce4449ee6b3c7d90cde7, type: 3}
+      attackHeavy: {fileID: -3801794267435671854, guid: ada80ba2b6b9ce4449ee6b3c7d90cde7, type: 3}
       attackSpecial: {fileID: 1774411942259946656, guid: ada80ba2b6b9ce4449ee6b3c7d90cde7, type: 3}
-      attackLightHitTime: 0
-      attackHeavyHitTime: 0
+      attackLightHitTime: 0.59
+      attackHeavyHitTime: 1.65
       attackSpecialHitTime: 0
       hit: {fileID: 0}
       death: {fileID: 0}

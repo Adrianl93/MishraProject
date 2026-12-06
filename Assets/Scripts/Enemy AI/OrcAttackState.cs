@@ -6,10 +6,22 @@ public class OrcAttackState : EnemyStateAttack
     private float heavyAttackCooldown = 4f;
     private float heavyAttackTimer;
 
+    // Margen extra de alcance para SALIR del estado de ataque (histeresis). Sin esto el orco
+    // oscilaba Chase <-> Attack en el borde del rango y cada reentrada reiniciaba sus timers,
+    // asi que corria detras del jugador sin llegar a golpear.
+    private const float ExitRangeMargin = 0.75f;
+
+    // Si vuelve a entrar al ataque en menos de este tiempo, conserva los timers de ataque.
+    private const float QuickReentrySeconds = 1.5f;
+
+    private float lastExitTime = -999f;
+    private float savedAttackTimer;
+    private float savedHeavyTimer;
+    private float nextRangeLog;
+
     public OrcAttackState(Enemy enemy, EnemyAIController ai)
-        : base(enemy, ai, attackCooldown: CooldownFromData(enemy, 1.8f))
+        : base(enemy, ai, attackCooldown: 1.8f)
     {
-        heavyAttackCooldown = HeavyCooldownFromData(enemy, 4f);
         heavyAttackTimer = heavyAttackCooldown;
     }
 
@@ -19,7 +31,17 @@ public class OrcAttackState : EnemyStateAttack
 
         if (!enemy.IsServer) return;
 
-        heavyAttackTimer = 0f;
+        // Reentrada rapida (el orco salio un instante y volvio): se conservan los timers.
+        // Entrada "limpia": el pesado arranca de cero, como antes.
+        if (Time.time - lastExitTime < QuickReentrySeconds)
+        {
+            attackTimer = savedAttackTimer;
+            heavyAttackTimer = savedHeavyTimer;
+        }
+        else
+        {
+            heavyAttackTimer = 0f;
+        }
 
         ai.Agent.angularSpeed = 80f;
         ai.Agent.speed = enemy.GetStats().Speed.Value;
@@ -64,9 +86,9 @@ public class OrcAttackState : EnemyStateAttack
                 ai.CurrentTarget.transform)
             : ai.CurrentTarget.transform.position;
 
-        float distanceToTarget = Vector3.Distance(
-            enemy.transform.position,
-            ai.CurrentTarget.transform.position);
+        // Distancia horizontal: es la misma que usa Chase para decidir entrar a Attack.
+        // (Antes aca se media en 3D: con diferencia de altura entre pivots ambas decisiones se contradecian.)
+        float distanceToTarget = HorizontalDistanceToTarget();
 
         if (distanceToTarget > enemy.GetStats().AttackRange.Value)
         {
@@ -75,6 +97,11 @@ public class OrcAttackState : EnemyStateAttack
         else
         {
             ai.Agent.ResetPath();
+
+            // ResetPath no frena en seco: con acceleration 8 el orco seguia deslizandose
+            // unos metros con la animacion de correr. Se corta la inercia.
+            if (ai.Agent.velocity.sqrMagnitude > 0.01f)
+                ai.Agent.velocity = Vector3.zero;
         }
 
         // =========================
@@ -106,6 +133,10 @@ public class OrcAttackState : EnemyStateAttack
     {
         if (!enemy.IsServer) return;
 
+        savedAttackTimer = attackTimer;
+        savedHeavyTimer = heavyAttackTimer;
+        lastExitTime = Time.time;
+
         if (ai.CurrentTarget != null)
         {
             CombatSlotManager.Instance?.RemoveTank(
@@ -136,6 +167,41 @@ public class OrcAttackState : EnemyStateAttack
 
         enemy.OnAttackPressed();
         enemy.OnAttackReleased();
+    }
+
+    private float HorizontalDistanceToTarget()
+    {
+        Vector3 a = enemy.transform.position;
+        Vector3 b = ai.CurrentTarget.transform.position;
+
+        a.y = 0f;
+        b.y = 0f;
+
+        return Vector3.Distance(a, b);
+    }
+
+    // Rango para PERMANECER en Attack: el de ataque mas un margen (histeresis).
+    protected override bool IsTargetInAttackRange()
+    {
+        if (ai.CurrentTarget == null)
+            return false;
+
+        float distance = HorizontalDistanceToTarget();
+        float limit = enemy.GetStats().AttackRange.Value + ExitRangeMargin;
+
+        bool inRange = distance <= limit;
+
+        // Diagnostico (maximo 1 vez por segundo): si el orco vuelve a Chase, dice por que.
+        if (!inRange && Time.time >= nextRangeLog)
+        {
+            nextRangeLog = Time.time + 1f;
+
+            Debug.Log(
+                $"[Orc] {enemy.name} sale de ATTACK por rango: " +
+                $"distancia horizontal {distance:F2} > {limit:F2}");
+        }
+
+        return inRange;
     }
 
     private bool ShouldRetreat()
