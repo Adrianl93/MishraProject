@@ -212,7 +212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2838185071
+  GlobalObjectIdHash: 4249552721
   InScenePlacedSourceGlobalObjectIdHash: 4249552721
   DeferredDespawnTick: 0
   Ownership: 1
@@ -399,6 +399,11 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  impactRangeTolerance: 1.5
+  fallbackLightWindup: 0.3
+  fallbackHeavyWindup: 0.6
+  fallbackSpecialWindup: 0.7
+  telegraphHeavyAndSpecial: 1
 --- !u!114 &8901426997834038949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -491,7 +496,8 @@ MonoBehaviour:
   enableManaRegen: 1
   manaRegenPerIntelligence: 0.3
   enableStaminaRegen: 1
-  staminaRegenPerStamina: 0.5
+  staminaRegenPerStamina: 0.1
+  staminaRegenDelay: 0.7
 --- !u!114 &-4094408156573138052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -505,7 +511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBarSpawner
   ShowTopMostFoldoutHeaderGroup: 1
-  healthBarPrefab: {fileID: 7602540910194394564, guid: 3eb2d172226ef9d47aa1bcc2f01487a3, type: 3}
+  barOffset: {x: 0, y: 0}
 --- !u!114 &5480610269788589556
 MonoBehaviour:
   m_ObjectHideFlags: 0

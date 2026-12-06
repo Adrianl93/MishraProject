@@ -64,6 +64,64 @@ public class PlayerCombatController : NetworkBehaviour
     /// 0..1: cuanto falta para que el click sostenido se convierta en ataque pesado.
     /// Lo lee PlayerCrosshair para dibujar la barra de carga (solo el dueno).
     /// </summary>
+    /// <summary>
+    /// true si con la stamina (o el mana, en armas magicas) ACTUAL se puede pagar un ataque pesado.
+    /// Usa los valores sincronizados al cliente; solo es una pista visual, el servidor decide.
+    /// </summary>
+    public bool CanAffordHeavy
+    {
+        get
+        {
+            if (player == null)
+                return true;
+
+            CharacterStatsSyncController sync = GetStatsSync();
+
+            if (sync == null)
+                return true;
+
+            WeaponData weapon = GetCurrentWeapon();
+
+            if (weapon != null && weapon.IsMagic)
+            {
+                float manaCost = weapon.ManaCost * weapon.HeavyMultiplier;
+                return manaCost <= 0f || sync.NetMana.Value >= manaCost;
+            }
+
+            if (UsesStaminaForAttacks())
+            {
+                float baseCost = weapon != null ? weapon.StaminaCost : fallbackStaminaCost;
+                float cost = baseCost * HeavyStaminaMultiplier;
+                return cost <= 0f || sync.NetStamina.Value >= cost;
+            }
+
+            return true;
+        }
+    }
+
+    /// <summary>Recurso que gasta el pesado, para el cartel de aviso ("MANA" / "STAMINA").</summary>
+    public string HeavyResourceLabel
+    {
+        get
+        {
+            WeaponData weapon = GetCurrentWeapon();
+            return weapon != null && weapon.IsMagic ? "MANA" : "STAMINA";
+        }
+    }
+
+    /// <summary>Time.time del ultimo pesado que se intento sin tener recursos (lo usa el crosshair para destellar).</summary>
+    public float LastHeavyDeniedTime { get; private set; } = -10f;
+
+    private CharacterStatsSyncController statsSync;
+
+    private CharacterStatsSyncController GetStatsSync()
+    {
+        if (statsSync == null && player != null)
+            statsSync = player.GetComponent<CharacterStatsSyncController>();
+
+        return statsSync;
+    }
+
     public float HeavyChargeProgress
     {
         get
@@ -206,6 +264,10 @@ public class PlayerCombatController : NetworkBehaviour
             heavyTriggered = true;
             isHoldingAttack = false;
 
+            // Sin recursos el servidor lo va a rechazar: se avisa en la mira (destello rojo).
+            if (!CanAffordHeavy)
+                LastHeavyDeniedTime = Time.time;
+
             RequestHeavyAttackServerRpc(GetAimDirection());
         }
     }
@@ -328,6 +390,14 @@ public class PlayerCombatController : NetworkBehaviour
 
         // El ataque comienza aunque no exista un enemigo.
         // Los blancos melee se buscan recien en el momento del impacto.
+
+        // Pesado sin recursos suficientes: en lugar de quedarse sin hacer nada, sale un ataque normal
+        // (que a su vez puede fallar si tampoco alcanza para ese). El cliente ya avisa en la mira.
+        if (heavy && !HasResourcesFor(weapon, heavy: true))
+        {
+            Debug.Log("[PlayerCombat] Recursos insuficientes para el ataque pesado -> ataque normal");
+            heavy = false;
+        }
 
         if (weapon != null && weapon.IsMagic)
         {
@@ -1021,6 +1091,26 @@ public class PlayerCombatController : NetworkBehaviour
         bufferedHeavy = heavy;
         bufferedAim = aimDirection;
         bufferedUntil = nextAttackTime + 0.05f;
+    }
+
+    // Version "solo mirar" del cobro de PerformAttack: true si ahora mismo alcanza para pagar el ataque.
+    // Hay que mantenerla igual a ese bloque (maná en armas magicas, stamina en Hunter / Warrior).
+    private bool HasResourcesFor(WeaponData weapon, bool heavy)
+    {
+        if (weapon != null && weapon.IsMagic)
+        {
+            float manaCost = weapon.ManaCost * (heavy ? weapon.HeavyMultiplier : 1f);
+            return manaCost <= 0f || stats.CurrentMana >= manaCost;
+        }
+
+        if (UsesStaminaForAttacks())
+        {
+            float baseCost = weapon != null ? weapon.StaminaCost : fallbackStaminaCost;
+            float cost = baseCost * (heavy ? HeavyStaminaMultiplier : 1f);
+            return cost <= 0f || stats.CurrentStamina >= cost;
+        }
+
+        return true;
     }
 
     private bool CanAttackNow()

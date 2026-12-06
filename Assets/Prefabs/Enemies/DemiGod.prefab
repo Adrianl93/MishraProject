@@ -423,6 +423,11 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  impactRangeTolerance: 1.5
+  fallbackLightWindup: 0.3
+  fallbackHeavyWindup: 0.6
+  fallbackSpecialWindup: 0.7
+  telegraphHeavyAndSpecial: 1
 --- !u!114 &8528377116180493530
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,7 +520,8 @@ MonoBehaviour:
   enableManaRegen: 1
   manaRegenPerIntelligence: 0.3
   enableStaminaRegen: 1
-  staminaRegenPerStamina: 0.5
+  staminaRegenPerStamina: 0.2
+  staminaRegenDelay: 0.7
 --- !u!114 &-495038836468385053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,7 +535,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBarSpawner
   ShowTopMostFoldoutHeaderGroup: 1
-  healthBarPrefab: {fileID: 5271852602185435557, guid: 13a49ca8af7333d49951b83376b03092, type: 3}
+  barOffset: {x: 0, y: 0}
 --- !u!114 &-7363812818642782310
 MonoBehaviour:
   m_ObjectHideFlags: 0

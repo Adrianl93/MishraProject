@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Gestiona la mira visual del jugador local.
-/// Intenta mostrar un prefab UI y, si no es v�lido,
-/// dibuja una mira b�sica centrada en la pantalla.
+/// Intenta mostrar un prefab UI y, si no es valido,
+/// dibuja una mira basica centrada en la pantalla.
 /// El apuntado se calcula desde el centro de la c�mara.
-/// El offset modifica �nicamente la posici�n visual de la mira.
+/// El offset modifica unicamente la posicion visual de la mira.
 /// </summary>
 public class PlayerCrosshair : NetworkBehaviour
 {
@@ -16,7 +16,7 @@ public class PlayerCrosshair : NetworkBehaviour
     [SerializeField] private GameObject crosshairPrefab;
 
     [Header("Visual Offset")]
-    [Tooltip("Desplazamiento visual de la mira en p�xeles. " +
+    [Tooltip("Desplazamiento visual de la mira en pixeles. " +
              "X positivo mueve a la derecha e Y positivo hacia arriba.")]
     [SerializeField] private Vector2 visualOffset = Vector2.zero;
 
@@ -36,6 +36,7 @@ public class PlayerCrosshair : NetworkBehaviour
 
     // ---- Hit marker (la X que aparece al golpear) ----
     private const float HitMarkerDuration = 0.28f;
+    private const float DeniedFlashDuration = 0.45f;
     private float hitMarkerTimer;
     private Color hitMarkerColor = Color.white;
 
@@ -82,7 +83,7 @@ public class PlayerCrosshair : NetworkBehaviour
                 crosshairImage =
                     crosshairInstance.GetComponent<Image>();
 
-                // El prefab necesita un Image con un Sprite v�lido.
+                // El prefab necesita un Image con un Sprite valido.
                 if (crosshairImage != null &&
                     crosshairImage.sprite != null)
                 {
@@ -264,23 +265,85 @@ public class PlayerCrosshair : NetworkBehaviour
         GUI.matrix = previous;
     }
 
-    /// <summary>Barra bajo la mira: cuanto falta para que el click sostenido sea ataque pesado.</summary>
+    /// <summary>
+    /// Barra bajo la mira: cuanto falta para que el click sostenido sea ataque pesado.
+    /// En ROJO (pulsando) y con cartel "SIN STAMINA / SIN MANA" si no alcanza el recurso para pagarlo;
+    /// al llegar al final sin recursos, destella en rojo.
+    /// </summary>
     private void DrawChargeBar(float cx, float cy)
     {
-        float progress = combatController != null ? combatController.HeavyChargeProgress : 0f;
-
-        // No aparece en un click rapido, solo cuando de verdad estas cargando.
-        if (progress <= 0.12f)
+        if (combatController == null)
             return;
 
-        const float width = 46f;
+        float progress = combatController.HeavyChargeProgress;
+        float sinceDenied = Time.time - combatController.LastHeavyDeniedTime;
+        bool denied = sinceDenied >= 0f && sinceDenied < DeniedFlashDuration;
+
+        // No aparece en un click rapido, solo cuando de verdad estas cargando (o justo tras un rechazo).
+        if (progress <= 0.12f && !denied)
+            return;
+
+        bool canAfford = combatController.CanAffordHeavy;
+
+        const float width = 60f;
         const float height = 5f;
 
         float x = cx - width * 0.5f;
         float y = cy + 28f;
 
+        Color fill;
+        float fillAmount = progress;
+
+        if (denied)
+        {
+            // Destello: barra llena en rojo que se desvanece.
+            fillAmount = 1f;
+            fill = new Color(1f, 0.15f, 0.15f, 1f - sinceDenied / DeniedFlashDuration);
+        }
+        else if (!canAfford)
+        {
+            // Cargando pero no alcanza: rojo con pulso suave.
+            float pulse = 0.65f + 0.35f * Mathf.Sin(Time.time * 12f);
+            fill = new Color(0.95f, 0.15f, 0.15f, pulse);
+        }
+        else
+        {
+            fill = Color.Lerp(Color.white, new Color(1f, 0.55f, 0.1f, 1f), progress);
+        }
+
         DrawRect(x - 1f, y - 1f, width + 2f, height + 2f, new Color(0f, 0f, 0f, 0.7f));
-        DrawRect(x, y, width * progress, height, Color.Lerp(Color.white, new Color(1f, 0.55f, 0.1f, 1f), progress));
+        DrawRect(x, y, width * fillAmount, height, fill);
+
+        if (!canAfford)
+            DrawWarningText("SIN " + combatController.HeavyResourceLabel, cx, y + height + 3f, denied ? fill.a : 1f);
+    }
+
+    private GUIStyle warningStyle;
+
+    private void DrawWarningText(string text, float cx, float y, float alpha)
+    {
+        if (warningStyle == null)
+        {
+            warningStyle = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.UpperCenter,
+                fontSize = 11,
+                fontStyle = FontStyle.Bold
+            };
+
+            warningStyle.normal.textColor = Color.white;
+        }
+
+        Rect rect = new Rect(cx - 80f, y, 160f, 18f);
+        Color previous = GUI.color;
+
+        GUI.color = new Color(0f, 0f, 0f, alpha);
+        GUI.Label(new Rect(rect.x + 1f, rect.y + 1f, rect.width, rect.height), text, warningStyle);
+
+        GUI.color = new Color(1f, 0.3f, 0.3f, alpha);
+        GUI.Label(rect, text, warningStyle);
+
+        GUI.color = previous;
     }
 
     private void DrawCrosshair(
