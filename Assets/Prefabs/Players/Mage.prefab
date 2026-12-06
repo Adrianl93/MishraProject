@@ -430,7 +430,7 @@ MonoBehaviour:
   enableManaRegen: 1
   manaRegenPerIntelligence: 0.01
   enableStaminaRegen: 1
-  staminaRegenPerStamina: 0.5
+  staminaRegenPerStamina: 1
   staminaRegenDelay: 0.7
 --- !u!114 &3528034692115460981
 MonoBehaviour:

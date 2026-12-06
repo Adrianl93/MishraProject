@@ -353,7 +353,7 @@ MonoBehaviour:
   enableManaRegen: 1
   manaRegenPerIntelligence: 0.3
   enableStaminaRegen: 1
-  staminaRegenPerStamina: 0.5
+  staminaRegenPerStamina: 0.1
   staminaRegenDelay: 0.7
 --- !u!114 &2495585097734856660
 MonoBehaviour:
@@ -368,7 +368,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBarSpawner
   ShowTopMostFoldoutHeaderGroup: 1
-  healthBarPrefab: {fileID: 9081761059064650579, guid: 658dde6d9afbd6a488dd5bf86ac799f3, type: 3}
+  barOffset: {x: 0, y: 1.2}
 --- !u!114 &-7338421870450463850
 MonoBehaviour:
   m_ObjectHideFlags: 0
