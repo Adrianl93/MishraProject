@@ -15,6 +15,15 @@ public class NetworkProjectile : NetworkBehaviour
     [Tooltip("Capas cuyos colliders pueden recibir daño del proyectil.")]
     [SerializeField] private LayerMask damageLayers = ~0;
 
+    [Header("Superficies")]
+    [Tooltip("false (recomendado): un proyectil NORMAL ignora el suelo y las rampas (solo se detiene contra paredes " +
+             "y obstaculos). Antes bastaba rozar el suelo para que desapareciera antes de llegar al enemigo. " +
+             "Los proyectiles explosivos siempre detonan en cualquier superficie.")]
+    [SerializeField] private bool stopOnGround = false;
+
+    [Tooltip("Una superficie cuya normal tiene Y >= este valor se considera suelo (0.5 = inclinacion hasta ~60 grados).")]
+    [SerializeField, Range(0f, 1f)] private float groundNormalMinY = 0.5f;
+
     private float timer;
     private Character owner;
 
@@ -108,6 +117,7 @@ public class NetworkProjectile : NetworkBehaviour
             return;
 
         // Flecha explosiva: detona al chocar con cualquier superficie sólida.   // <-- NUEVO
+        // Paredes y obstaculos frenan cualquier proyectil; el suelo solo frena a los explosivos (ver CheckSurfaceImpact).
         // Todo proyectil se detiene contra la geometria (antes solo los explosivos: el resto atravesaba paredes).
         if (!hasHit && CheckSurfaceImpact(previousPosition))
             return;
@@ -265,6 +275,11 @@ public class NetworkProjectile : NetworkBehaviour
             // Drops en el suelo y otros proyectiles no frenan el tiro.
             if (hit.collider.GetComponentInParent<ItemPickup>() != null ||
                 hit.collider.GetComponentInParent<NetworkProjectile>() != null)
+                continue;
+
+            // Suelo y rampas: un proyectil normal solo las rozaba y desaparecia antes de llegar al blanco.
+            // Ahora solo lo frenan paredes y obstaculos. Los explosivos siguen detonando en cualquier superficie.
+            if (explosionRadius <= 0f && !stopOnGround && hit.normal.y >= groundNormalMinY)
                 continue;
 
             if (!found || hit.distance < best.distance)

@@ -27,9 +27,16 @@ public class HitFeedback : MonoBehaviour
         }
     }
 
-    private static readonly Color NormalColor = new Color(1f, 1f, 1f, 1f);
-    private static readonly Color CritColor = new Color(1f, 0.85f, 0.15f, 1f);
-    private static readonly Color TakenColor = new Color(1f, 0.32f, 0.28f, 1f);
+    // ---- COLORES DE LOS NUMEROS DE DANO (cambiar aca) ----
+    // Cada uno tiene un color de relleno y uno de contorno.
+    private static readonly Color NormalColor   = new Color(1f, 0.92f, 0.45f, 1f);     // dano que hacés: amarillo calido
+    private static readonly Color NormalOutline = new Color(0.12f, 0.06f, 0f, 1f);
+
+    private static readonly Color CritColor     = new Color(1f, 0.55f, 0.1f, 1f);      // critico: naranja
+    private static readonly Color CritOutline   = new Color(0.30f, 0.05f, 0f, 1f);
+
+    private static readonly Color TakenColor    = new Color(1f, 0.3f, 0.3f, 1f);       // dano que recibís: rojo
+    private static readonly Color TakenOutline  = new Color(0.20f, 0f, 0f, 1f);
 
     private readonly Stack<FloatingDamageNumber> pool = new Stack<FloatingDamageNumber>();
     private readonly HashSet<Animator> frozen = new HashSet<Animator>();
@@ -98,9 +105,10 @@ public class HitFeedback : MonoBehaviour
             value += "!";
 
         Color color = taken ? TakenColor : (crit ? CritColor : NormalColor);
+        Color outline = taken ? TakenOutline : (crit ? CritOutline : NormalOutline);
         float size = crit ? 7.5f : 5f;
 
-        number.Begin(point + Vector3.up * 0.2f, value, color, size, crit ? 1.0f : 0.8f);
+        number.Begin(point + Vector3.up * 0.2f, value, color, outline, size, crit ? 1.0f : 0.8f);
     }
 
     private FloatingDamageNumber CreateNumber()

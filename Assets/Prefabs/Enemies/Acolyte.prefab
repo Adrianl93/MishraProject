@@ -195,7 +195,7 @@ MonoBehaviour:
   fleeDistance: 15
   canFlee: 1
   preferredCombatDistance: 14
-  spellPrefab: {fileID: 3272488517719803676, guid: 81b95ce514956ff478d426dca39245a5, type: 3}
+  spellPrefab: {fileID: 3272488517719803676, guid: e832802fb94e763448f16c6c49918935, type: 3}
 --- !u!114 &4510204987126706255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +222,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
+  feedbackExtraHeight: 0
 --- !u!114 &4273935911086325436
 MonoBehaviour:
   m_ObjectHideFlags: 0

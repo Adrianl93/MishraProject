@@ -6,6 +6,12 @@ public class DamageReceiver : NetworkBehaviour
 {
     private Character character;
 
+    [Header("Feedback de impacto")]
+    [Tooltip("Metros EXTRA de altura para los numeros de dano de este personaje. " +
+             "Sirve para enemigos muy altos (ej: el Orco) cuyo cuerpo tapa el numero. " +
+             "0 = altura automatica segun su collider (tope de 4 m).")]
+    [SerializeField] private float feedbackExtraHeight = 0f;
+
     private Dictionary<Character, float> damageContributors
         = new Dictionary<Character, float>();
 
@@ -112,7 +118,7 @@ public class DamageReceiver : NetworkBehaviour
             ? Mathf.Clamp(col.bounds.size.y, 1.2f, 4f)
             : 1.8f;
 
-        return transform.position + Vector3.up * height;
+        return transform.position + Vector3.up * (height + feedbackExtraHeight);
     }
 
     [ClientRpc]

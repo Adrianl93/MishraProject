@@ -15,5 +15,5 @@ MonoBehaviour:
   unlockLevel: 8
   explosionRadius: 7
   explosionDamagePercent: 0.6
-  damagePlayers: 1
+  damagePlayers: 0
   explosionColor: {r: 1, g: 0.5, b: 0.1, a: 1}

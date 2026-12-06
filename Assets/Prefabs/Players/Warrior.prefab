@@ -200,7 +200,7 @@ MonoBehaviour:
   sphereCastRadius: 1
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 64
   maxMeleeTargets: 3
   attackBufferSeconds: 0.25
 --- !u!114 &3579946603823942990

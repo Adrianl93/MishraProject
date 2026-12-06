@@ -138,7 +138,9 @@ MonoBehaviour:
   damage: 120
   damageLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 72
+  stopOnGround: 0
+  groundNormalMinY: 0.5
 --- !u!64 &3645062160099444964
 MeshCollider:
   m_ObjectHideFlags: 0

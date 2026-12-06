@@ -4953,10 +4953,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.41274512
+  m_Radius: 0.59578377
   m_Height: 1.9999998
   m_Direction: 1
-  m_Center: {x: 0.0014979661, y: -2.8014132e-16, z: 0}
+  m_Center: {x: 0.018679835, y: 0, z: 0}
 --- !u!114 &4181856003154096898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4996,11 +4996,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NetworkProjectile
   ShowTopMostFoldoutHeaderGroup: 1
   speed: 25
-  lifetime: 3
-  damage: 10
+  lifetime: 5
+  damage: 15
   damageLayers:
     serializedVersion: 2
     m_Bits: 72
+  stopOnGround: 0
+  groundNormalMinY: 0.5
 --- !u!54 &4864045807606818283
 Rigidbody:
   m_ObjectHideFlags: 0

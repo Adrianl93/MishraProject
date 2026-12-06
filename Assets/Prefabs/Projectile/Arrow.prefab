@@ -162,7 +162,9 @@ MonoBehaviour:
   damage: 10
   damageLayers:
     serializedVersion: 2
-    m_Bits: 72
+    m_Bits: 64
+  stopOnGround: 0
+  groundNormalMinY: 0.5
 --- !u!54 &-6926427066828687187
 Rigidbody:
   m_ObjectHideFlags: 0
