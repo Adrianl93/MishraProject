@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OrcData
   m_EditorClassIdentifier: Assembly-CSharp::OrcData
   attack: 55
-  attackRange: 4
+  attackRange: 7
   defense: 30
   maxHealth: 400
   maxMana: 0
@@ -47,3 +47,5 @@ MonoBehaviour:
   availableStrategies: 
   preferredCombatDistance: 15
   projectilePrefab: {fileID: 0}
+  rangedWindup: 0
+  rangedAttackCooldown: 0
