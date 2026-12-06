@@ -256,6 +256,11 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
+  impactRangeTolerance: 1.5
+  fallbackLightWindup: 0.3
+  fallbackHeavyWindup: 0.6
+  fallbackSpecialWindup: 0.7
+  telegraphHeavyAndSpecial: 1
 --- !u!114 &7938206449249541786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +354,7 @@ MonoBehaviour:
   manaRegenPerIntelligence: 0.3
   enableStaminaRegen: 1
   staminaRegenPerStamina: 0.5
+  staminaRegenDelay: 0.7
 --- !u!114 &2495585097734856660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -668,10 +674,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.2342206
+  m_Radius: 0.6248434
   m_Height: 2.323651
   m_Direction: 1
-  m_Center: {x: 0.52318084, y: 0.02791535, z: 0}
+  m_Center: {x: 0.52317977, y: 0.02791535, z: -0.03353421}
 --- !u!1 &7334208958292842886
 GameObject:
   m_ObjectHideFlags: 0
