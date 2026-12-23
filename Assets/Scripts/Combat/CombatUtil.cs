@@ -82,7 +82,7 @@ public static class CombatUtil
         Collider[] hits = Physics.OverlapSphere(
             origin,
             range + 2f,
-            mask,
+            CombatRules.AttackMask(attacker, mask),
             QueryTriggerInteraction.Collide);
 
         var scores = new Dictionary<Character, float>();

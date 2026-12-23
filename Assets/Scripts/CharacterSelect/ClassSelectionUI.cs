@@ -28,6 +28,9 @@ public class ClassSelectionUI : NetworkBehaviour
     [SerializeField] private GameObject roomCodePanel;
     [SerializeField] private TextMeshProUGUI roomCodeText;
 
+    [Header("Fuego amigo (lo controla el host)")]
+    [SerializeField] private Toggle friendlyFireToggle;
+
     [Header("Escena de juego")]
     [SerializeField] private string gameSceneName = "Scene1";
 
@@ -43,6 +46,12 @@ public class ClassSelectionUI : NetworkBehaviour
     // Ahora se actualiza en tiempo real vía OnClientConnectedCallback.
     private NetworkVariable<int> totalPlayers = new NetworkVariable<int>(
         1,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    private NetworkVariable<bool> friendlyFire = new NetworkVariable<bool>(
+        false,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
     );
@@ -68,6 +77,8 @@ public class ClassSelectionUI : NetworkBehaviour
         mageButton?.onClick.AddListener(() => SelectClass("Mage"));
         hunterButton?.onClick.AddListener(() => SelectClass("Hunter"));
         readyButton?.onClick.AddListener(OnReadyClicked);
+        friendlyFireToggle?.onValueChanged.AddListener(OnFriendlyFireToggled);
+        RefreshFriendlyFire();
 
         if (readyButton != null) readyButton.interactable = false;
         if (waitingPanel != null) waitingPanel.SetActive(false);
@@ -112,6 +123,13 @@ public class ClassSelectionUI : NetworkBehaviour
         base.OnNetworkSpawn();
         readyCount.OnValueChanged += OnReadyCountChanged;
         totalPlayers.OnValueChanged += OnTotalPlayersChanged;
+        friendlyFire.OnValueChanged += OnFriendlyFireChanged;
+
+        // El host recuerda su ultima eleccion mientras no cierre el juego.
+        if (IsServer)
+            friendlyFire.Value = CombatRules.PlayerFriendlyFire;
+
+        RefreshFriendlyFire();
 
         if (IsServer)
         {
@@ -135,6 +153,7 @@ public class ClassSelectionUI : NetworkBehaviour
     {
         readyCount.OnValueChanged -= OnReadyCountChanged;
         totalPlayers.OnValueChanged -= OnTotalPlayersChanged;
+        friendlyFire.OnValueChanged -= OnFriendlyFireChanged;
 
         // FIX: desuscribir siempre (aunque NetworkManager ya esté destruyéndose, es seguro)
         if (IsServer && NetworkManager.Singleton != null)
@@ -317,6 +336,29 @@ public class ClassSelectionUI : NetworkBehaviour
     {
         if (!IsHost) return;
         SetStatus($"Jugadores conectados: {newVal}. Elegí tu clase e iniciá cuando estés listo.");
+    }
+
+    // ─── Fuego amigo ──────────────────────────────────────────────────────────
+
+    private void OnFriendlyFireToggled(bool value)
+    {
+        if (IsSpawned && IsServer && !gameStarting)
+            friendlyFire.Value = value;
+        else
+            RefreshFriendlyFire();
+    }
+
+    private void OnFriendlyFireChanged(bool oldVal, bool newVal) => RefreshFriendlyFire();
+
+    private void RefreshFriendlyFire()
+    {
+        if (IsSpawned)
+            CombatRules.PlayerFriendlyFire = friendlyFire.Value;
+
+        if (friendlyFireToggle == null) return;
+
+        friendlyFireToggle.interactable = IsSpawned && IsServer;
+        friendlyFireToggle.SetIsOnWithoutNotify(CombatRules.PlayerFriendlyFire);
     }
 
     private void SetStatus(string msg)

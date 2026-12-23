@@ -25,7 +25,7 @@ public static class SpecialAbilityEffects
         Collider[] hits = Physics.OverlapSphere(
             center,
             radius,
-            enemyLayer,
+            CombatRules.AttackMask(caster, enemyLayer),
             QueryTriggerInteraction.Collide);
 
         foreach (Collider hit in hits)
@@ -64,7 +64,7 @@ public static class SpecialAbilityEffects
         Collider[] hits = Physics.OverlapSphere(
             origin,
             range,
-            enemyLayer,
+            CombatRules.AttackMask(caster, enemyLayer),
             QueryTriggerInteraction.Collide);
 
         foreach (Collider hit in hits)

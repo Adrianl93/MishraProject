@@ -32,7 +32,19 @@ public static class CombatRules
     /// Poner en false para co-op sin fuego amigo.
     /// Los enemigos NUNCA se danan entre si.
     /// </summary>
-    public static bool PlayerFriendlyFire = true;
+    public static bool PlayerFriendlyFire = false;
+
+    /// <summary>
+    /// Capas que puede alcanzar un ataque. Con fuego amigo activo, a los ataques de un
+    /// jugador se les suma la capa de los jugadores (la del propio atacante).
+    /// </summary>
+    public static LayerMask AttackMask(Character attacker, LayerMask baseMask)
+    {
+        if (PlayerFriendlyFire && attacker is Player)
+            baseMask.value |= 1 << attacker.gameObject.layer;
+
+        return baseMask;
+    }
 
     public static bool CanDamage(Character attacker, Character target)
     {
