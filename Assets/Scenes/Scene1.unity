@@ -10274,10 +10274,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 425299822}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
 --- !u!4 &425299819 stripped
 Transform:
@@ -10289,39 +10286,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2409731920041918956, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
   m_PrefabInstance: {fileID: 425299818}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425299821}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57c3e8506d661d147ac485aa22b38f77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
---- !u!1 &425299821 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-  m_PrefabInstance: {fileID: 425299818}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &425299822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 425299821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
-  icon: {fileID: 0}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  size: 20
-  maxDistance: 200
-  clampToEdge: 0
-  isPlace: 1
-  visitRadius: 50
-  areaSize: {x: 0, y: 0}
-  unvisitedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.85}
-  visitedColor: {r: 0.5471698, g: 0.4223993, b: 0.11614455, a: 1}
 --- !u!1 &425363529
 GameObject:
   m_ObjectHideFlags: 0
@@ -16265,10 +16235,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 790245726}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
 --- !u!4 &790245723 stripped
 Transform:
@@ -16280,39 +16247,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2409731920041918956, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
   m_PrefabInstance: {fileID: 790245722}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790245725}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57c3e8506d661d147ac485aa22b38f77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
---- !u!1 &790245725 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-  m_PrefabInstance: {fileID: 790245722}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &790245726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 790245725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
-  icon: {fileID: 0}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  size: 20
-  maxDistance: 200
-  clampToEdge: 0
-  isPlace: 1
-  visitRadius: 50
-  areaSize: {x: 0, y: 0}
-  unvisitedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.85}
-  visitedColor: {r: 0.5471698, g: 0.4223993, b: 0.11614455, a: 1}
 --- !u!1001 &793082095
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34594,10 +34534,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1635551806}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
 --- !u!4 &1635551803 stripped
 Transform:
@@ -34609,39 +34546,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2409731920041918956, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
   m_PrefabInstance: {fileID: 1635551802}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635551805}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57c3e8506d661d147ac485aa22b38f77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
---- !u!1 &1635551805 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3807087796076428828, guid: 4681b450cd02a0341bbaef35cbada2a6, type: 3}
-  m_PrefabInstance: {fileID: 1635551802}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1635551806
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635551805}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
-  icon: {fileID: 0}
-  color: {r: 1, g: 1, b: 1, a: 1}
-  size: 20
-  maxDistance: 200
-  clampToEdge: 0
-  isPlace: 1
-  visitRadius: 50
-  areaSize: {x: 0, y: 0}
-  unvisitedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.85}
-  visitedColor: {r: 0.5471698, g: 0.4223993, b: 0.11614455, a: 1}
 --- !u!1001 &1641724428
 PrefabInstance:
   m_ObjectHideFlags: 0
