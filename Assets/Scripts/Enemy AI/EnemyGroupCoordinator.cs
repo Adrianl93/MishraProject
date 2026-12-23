@@ -65,7 +65,7 @@ public class EnemyGroupCoordinator : NetworkBehaviour
 
         allEnemies.Add(member);
 
-        if (member.GetEnemy() == null) ;
+        
           
 
        
