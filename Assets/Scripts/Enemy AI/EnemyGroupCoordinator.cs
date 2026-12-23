@@ -65,10 +65,10 @@ public class EnemyGroupCoordinator : NetworkBehaviour
 
         allEnemies.Add(member);
 
-        if (member.GetEnemy() == null)
-            Debug.LogError("[Coordinator] RegisterEnemy -> member sin Enemy!");
+        if (member.GetEnemy() == null) ;
+          
 
-        Debug.Log($"[Coordinator] Registrado: {member.GetEnemy()?.name} ({member.Role})");
+       
     }
 
     public void UnregisterEnemy(EnemyGroupMember member)
@@ -102,7 +102,7 @@ public class EnemyGroupCoordinator : NetworkBehaviour
         {
             if (member == null || member.GetEnemy() == null)
             {
-                Debug.LogError("[Coordinator] Member inválido en ungrouped");
+                
                 continue;
             }
 
@@ -166,7 +166,7 @@ public class EnemyGroupCoordinator : NetworkBehaviour
         var group = new EnemyGroup(nextGroupId++);
         groups[group.GroupId] = group;
 
-        Debug.Log($"[Coordinator] Grupo {group.GroupId} creado.");
+        
 
         return group;
     }
