@@ -258,7 +258,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 20}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2534,8 +2534,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4026,8 +4026,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4092,7 +4092,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedText
   style: 1
-  keepFontSize: 0
+  keepFontSize: 1
   keepColor: 0
 --- !u!1 &134036643
 GameObject:
@@ -4179,8 +4179,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4218,7 +4218,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 5, y: 5, z: 5, w: 5}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4245,7 +4245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedText
   style: 4
-  keepFontSize: 0
+  keepFontSize: 1
   keepColor: 0
 --- !u!1 &135681819
 GameObject:
@@ -4386,7 +4386,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 20}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -18818,7 +18818,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 60}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -19669,7 +19669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedText
   style: 1
-  keepFontSize: 0
+  keepFontSize: 1
   keepColor: 0
 --- !u!114 &978728165
 MonoBehaviour:
@@ -19718,8 +19718,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 30
+  m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -19877,7 +19877,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.000061035156, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 400, y: 294.2937}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &985510624
@@ -23964,12 +23964,12 @@ MonoBehaviour:
     m_Bottom: 50
   m_ChildAlignment: 7
   m_Spacing: 80
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
+  m_ChildScaleWidth: 1
+  m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
 --- !u!1001 &1127965452
 PrefabInstance:
@@ -24723,8 +24723,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 923709968}
-  - {fileID: 1853024264}
   - {fileID: 135681820}
+  - {fileID: 1853024264}
   - {fileID: 1246370456}
   - {fileID: 312449}
   - {fileID: 781234782}
@@ -24733,7 +24733,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 450, y: -200}
-  m_SizeDelta: {x: 900, y: 400}
+  m_SizeDelta: {x: 900, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1166710180
 MonoBehaviour:
@@ -24750,7 +24750,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 70
     m_Right: 0
-    m_Top: 60
+    m_Top: 100
     m_Bottom: 0
   m_ChildAlignment: 0
   m_Spacing: 0
@@ -26020,6 +26020,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1593040448}
+  - {fileID: 1280336786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1246370455
@@ -26095,15 +26096,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-    Lorem Ipsum has been the industry's standard dummy text ever since 1966, when
+  m_text: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the industry''s standard dummy text ever since 1966, when
     designers at Letraset and James Mosley, the librarian at St Bride Printing Library
     in London, took a 1914 Cicero translation and scrambled it to make dummy text
-    for Letraset's Body Type sheets. It has survived not only many decades, but also
-    the leap into electronic typesetting, remaining essentially unchanged. It was
-    popularised thanks to these sheets and more recently with desktop publishing
-    software like Aldus PageMaker and Microsoft Word including versions of Lorem
-    Ipsum.
+    for Letraset''s Body Type sheets. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9e96732576098744ba605f45e9bfaa48, type: 2}
   m_sharedMaterial: {fileID: 2229399315445565805, guid: 9e96732576098744ba605f45e9bfaa48, type: 2}
@@ -26169,7 +26166,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 40}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -26616,6 +26613,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1277669801}
   m_CullTransparentMesh: 1
+--- !u!1001 &1280336785
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1244350233}
+    m_Modifications:
+    - target: {fileID: 4189055130191423165, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3294719299
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 681.2296
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 116.17596
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1047.4907
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.5671609
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.823607
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -249.10501
+      objectReference: {fileID: 0}
+    - target: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5222120319019800726, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+      propertyPath: m_Name
+      value: "Bart\xF3 merchant"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+--- !u!4 &1280336786 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4842322255502770732, guid: 8639c6cb9541ca946b53dcd514e5b8bd, type: 3}
+  m_PrefabInstance: {fileID: 1280336785}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1290915654
 GameObject:
   m_ObjectHideFlags: 0
@@ -38218,7 +38281,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 20}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -40945,8 +41008,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28
-  m_fontSizeBase: 28
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -40984,7 +41047,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 5, y: 5, z: 5, w: 5}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -41011,7 +41074,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedText
   style: 4
-  keepFontSize: 0
+  keepFontSize: 1
   keepColor: 0
 --- !u!1001 &2009240913
 PrefabInstance:
