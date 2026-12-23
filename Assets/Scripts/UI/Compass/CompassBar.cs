@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Unity.Netcode;
+using UnityEngine.UI;
 
 /// <summary>
 /// Brujula horizontal estilo Skyrim, hecha solo con texto (sin arte):
@@ -29,6 +31,19 @@ public class CompassBar : MonoBehaviour
     [Tooltip("Grados para rotar el Norte si el mapa no esta orientado a +Z.")]
     [SerializeField] private float northOffset = 0f;
     [SerializeField] private bool showTicks = true;
+
+    [Header("Puntos de interes")]
+    [Tooltip("Altura de los iconos respecto del centro de la brujula.")]
+    [SerializeField] private float markerYOffset = 0f;
+    [Tooltip("A esta distancia (o menos) el icono se ve con el tamano maximo.")]
+    [SerializeField] private float nearDistance = 5f;
+    [Tooltip("A esta distancia (o mas) el icono se ve con el tamano minimo.")]
+    [SerializeField] private float farDistance = 60f;
+    [SerializeField] private float farScale = 0.7f;
+    [SerializeField] private float nearScale = 1.5f;
+
+    private readonly Dictionary<CompassMarker, Image> markerIcons = new Dictionary<CompassMarker, Image>();
+    private readonly List<CompassMarker> removed = new List<CompassMarker>();
 
     private class Item
     {
@@ -148,6 +163,89 @@ public class CompassBar : MonoBehaviour
 
             item.text.alpha = item.baseAlpha * edge;
         }
+
+        UpdateMarkers(heading, half);
+    }
+
+    private void UpdateMarkers(float heading, float half)
+    {
+        // Borrar los iconos de marcadores que ya no existen.
+        removed.Clear();
+        foreach (var marker in markerIcons.Keys)
+            if (marker == null || !marker.isActiveAndEnabled) removed.Add(marker);
+
+        foreach (var marker in removed)
+        {
+            if (markerIcons[marker] != null) Destroy(markerIcons[marker].gameObject);
+            markerIcons.Remove(marker);
+        }
+
+        var nm = NetworkManager.Singleton;
+        var player = nm != null && nm.LocalClient != null ? nm.LocalClient.PlayerObject : null;
+
+        foreach (var marker in CompassMarker.All)
+        {
+            bool isOwn = player != null && marker.transform.IsChildOf(player.transform);
+            bool insideArea = marker.isPlace && player != null && marker.Contains(player.transform.position);
+            if (insideArea) marker.MarkVisited();
+
+            if (!markerIcons.TryGetValue(marker, out var image))
+                markerIcons[marker] = image = CreateIcon(marker);
+
+            Vector3 dir = marker.transform.position - cam.transform.position;
+            dir.y = 0f;
+
+            float angle = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg + northOffset;
+            float x = Mathf.DeltaAngle(heading, angle) * pixelsPerDegree;
+            // La distancia se mide desde el personaje; la direccion, desde la camara.
+            Vector3 toMarker = marker.transform.position - (player != null ? player.transform.position : cam.transform.position);
+            toMarker.y = 0f;
+            float distance = toMarker.magnitude;
+
+            float scale = Mathf.Lerp(nearScale, farScale, Mathf.InverseLerp(nearDistance, farDistance, distance));
+            float limit = Mathf.Max(0f, half - marker.size * scale);
+
+            bool inRange = marker.maxDistance <= 0f || distance <= marker.maxDistance;
+            bool visible = !isOwn && !insideArea && inRange && (marker.clampToEdge || Mathf.Abs(x) <= half);
+            image.enabled = visible;
+            if (!visible) continue;
+
+            if (marker.clampToEdge) x = Mathf.Clamp(x, -limit, limit);
+            image.rectTransform.anchoredPosition = new Vector2(x, markerYOffset);
+            image.rectTransform.localScale = Vector3.one * scale;
+
+            Color color = marker.CurrentColor;
+            if (!marker.clampToEdge && edgeFade > 0f)
+                color.a *= Mathf.Clamp01((half - Mathf.Abs(x)) / edgeFade);
+            image.color = color;
+        }
+    }
+
+    private Image CreateIcon(CompassMarker marker)
+    {
+        var go = new GameObject("Marker " + marker.name, typeof(RectTransform), typeof(Image));
+        go.layer = viewport.gameObject.layer;
+
+        var image = go.GetComponent<Image>();
+        image.sprite = marker.icon;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+
+        var rect = image.rectTransform;
+        rect.SetParent(viewport, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+
+        if (marker.icon != null)
+        {
+            rect.sizeDelta = Vector2.one * marker.size;
+        }
+        else
+        {
+            rect.sizeDelta = Vector2.one * (marker.size * 0.6f);
+            rect.localRotation = Quaternion.Euler(0f, 0f, 45f);
+        }
+
+        return image;
     }
 
     /// <summary>Rumbo de la camara en grados (0 = Norte, 90 = Este).</summary>

@@ -36,6 +36,7 @@ GameObject:
   - component: {fileID: -3246550927044835811}
   - component: {fileID: -2688300726589104659}
   - component: {fileID: -6432773614772504848}
+  - component: {fileID: 4699609642451814034}
   m_Layer: 3
   m_Name: Warrior
   m_TagString: Player
@@ -121,6 +122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
+  feedbackExtraHeight: 0
 --- !u!114 &96072967637355400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -692,6 +694,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillUpgrades
   ShowTopMostFoldoutHeaderGroup: 1
+--- !u!114 &4699609642451814034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211492265159698303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
+  icon: {fileID: 0}
+  color: {r: 0.047008447, g: 0.3490566, b: 0.04116233, a: 1}
+  size: 30
+  maxDistance: 200
+  clampToEdge: 1
+  isPlace: 0
+  visitRadius: 8
+  unvisitedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.85}
+  visitedColor: {r: 0.95, g: 0.82, b: 0.5, a: 1}
 --- !u!1 &6088325270206399613
 GameObject:
   m_ObjectHideFlags: 0
