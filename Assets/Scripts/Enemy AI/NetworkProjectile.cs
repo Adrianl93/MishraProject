@@ -143,7 +143,7 @@ public class NetworkProjectile : NetworkBehaviour
         // Comprobar si el collider pertenece a una capa permitida.
         int layerBit = 1 << other.gameObject.layer;
 
-        if ((damageLayers.value & layerBit) == 0)
+        if ((CombatRules.AttackMask(owner, damageLayers).value & layerBit) == 0)
             return;
 
         Debug.Log($"[Projectile] Colisión con {other.name}");
@@ -243,7 +243,8 @@ public class NetworkProjectile : NetworkBehaviour
         if (directTarget != null)
             targets.Remove(directTarget);
 
-        if (!explosionHurtsPlayers)
+        // Para flechas de jugadores manda el fuego amigo (lo filtra CombatRules.CanDamage).
+        if (!explosionHurtsPlayers && owner is not Player)
             targets.RemoveAll(t => t is Player);
 
         SpecialAbilityEffects.ApplyDamage(targets, owner, damage * explosionDamagePercent);
