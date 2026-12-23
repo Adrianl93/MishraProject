@@ -25,8 +25,6 @@ public class EnemyGroup
         if (member.Role == EnemyRole.Tank && ActiveTank == null)
             ActiveTank = member;
 
-        Debug.Log($"[Group {GroupId}] +{member.GetEnemy().name} ({member.Role}) " +
-                  $"— {Members.Count} miembros.");
     }
 
     public void RemoveMember(EnemyGroupMember member)
@@ -51,11 +49,10 @@ public class EnemyGroup
             foreach (var m in Members.Where(m => m.IsAlive))
                 m.OnGroupTankDied();
 
-            Debug.Log($"[Group {GroupId}] ¡Tank caído! El grupo reacciona.");
+           
         }
 
-        Debug.Log($"[Group {GroupId}] -{member.GetEnemy().name} — " +
-                  $"{Members.Count} miembros restantes.");
+       
     }
 
 

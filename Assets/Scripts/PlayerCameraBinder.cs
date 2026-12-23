@@ -108,8 +108,8 @@ public class PlayerCameraBinder : NetworkBehaviour
                 Debug.LogWarning("[Camera] Timeout esperando sync de posición de spawn. " +
                                  "Activando cámara en posición actual. " +
                                  "Verificá la latencia de Relay y SpawnPointRegistry.");
-            else
-                Debug.Log($"[Camera] Posición sincronizada en {elapsed:F2}s → {transform.position}");
+            else { }
+               
         }
 
         // ── Paso 3: configurar y activar la cámara ────────────────────────────
@@ -128,7 +128,7 @@ public class PlayerCameraBinder : NetworkBehaviour
 
         _inputAxisController = virtualCamera.GetComponent<CinemachineInputAxisController>();
 
-        Debug.Log($"[Camera] Cámara local activada. Follow → '{pivot.name}' en {pivot.position}");
+       
     }
 
     /// <summary>

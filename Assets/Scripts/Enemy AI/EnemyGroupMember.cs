@@ -69,11 +69,11 @@ public class EnemyGroupMember : NetworkBehaviour
         switch (Role)
         {
             case EnemyRole.Ranged:
-                Debug.Log($"[{enemy?.name}] Tank muerto — aumentando distancia.");
+                
                 break;
 
             case EnemyRole.Flanker:
-                Debug.Log($"[{enemy?.name}] Tank muerto — flanqueo más agresivo.");
+               
                 break;
         }
     }

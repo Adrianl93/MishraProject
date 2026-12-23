@@ -105,7 +105,7 @@ public class WeaponVisualController : MonoBehaviour
             if (found != null)
             {
                 placeholderWeapon = found.gameObject;
-                Debug.Log($"[WeaponVisual] >>> Cube encontrado por búsqueda automática: '{placeholderWeapon.name}'.");
+               
             }
             else
             {
@@ -115,7 +115,7 @@ public class WeaponVisualController : MonoBehaviour
         }
         else
         {
-            Debug.Log($"[WeaponVisual] >>> placeholderWeapon ya asignado en Inspector: '{placeholderWeapon.name}'.");
+            
         }
 
         if (placeholderWeapon != null)
@@ -140,7 +140,7 @@ public class WeaponVisualController : MonoBehaviour
         }
 
         equipmentController.OnSlotChanged += HandleSlotChanged;
-        Debug.Log($"[WeaponVisual] >>> Suscripto a OnSlotChanged en '{gameObject.name}'. Awake() completo.");
+      
     }
 
     /// <summary>
@@ -172,16 +172,12 @@ public class WeaponVisualController : MonoBehaviour
         placeholderWeapon.transform.localPosition = handSocketLocalPosition;
         placeholderWeapon.transform.localRotation = Quaternion.Euler(handSocketLocalEulerAngles);
 
-        Debug.Log($"[WeaponVisual] >>> FIX aplicado en '{name}': '{placeholderWeapon.name}' " +
-                  $"reparentado de 'Capsule' al hueso '{handBone.name}'. Si el arma no queda " +
-                  "perfecta en la mano, ajustá 'Hand Socket Local Position/Euler Angles' en el " +
-                  "Inspector (y probablemente 'Visual Scale Multiplier' también, porque la " +
-                  "escala acumulada en este punto de la jerarquía ya no es la de Capsule).");
+     
     }
 
     private IEnumerator Start()
     {
-        Debug.Log($"[WeaponVisual] >>> Start() INICIO en '{gameObject.name}'. Esperando 2 frames...");
+        
 
         yield return null;
         yield return null;
@@ -193,12 +189,11 @@ public class WeaponVisualController : MonoBehaviour
             yield break;
         }
 
-        Debug.Log($"[WeaponVisual] >>> Start() en '{gameObject.name}': IsOwner = {equipmentController.IsOwner}");
+
 
         var weapon = equipmentController.GetEquippedWeapon();
 
-        Debug.Log($"[WeaponVisual] >>> {name} — refresh inicial: " +
-                  $"arma = '{weapon?.ItemName ?? "ninguna"}'");
+     
 
         RefreshWeaponVisual(weapon);
     }
@@ -216,17 +211,14 @@ public class WeaponVisualController : MonoBehaviour
 
     private void HandleSlotChanged(EquipmentSlot slot, IEquippable item)
     {
-        Debug.Log($"[WeaponVisual] >>> HandleSlotChanged() en '{gameObject.name}': " +
-                  $"slot={slot}, item='{(item as ItemData)?.ItemName ?? "null"}'");
+     
 
         if (slot != EquipmentSlot.Weapon)
         {
-            Debug.Log($"[WeaponVisual] >>> Ignorado: slot '{slot}' no es Weapon.");
-            return;
+            
         }
 
-        Debug.Log($"[WeaponVisual] {name} — OnSlotChanged: " +
-                  $"arma = '{(item as WeaponData)?.ItemName ?? "ninguna"}'");
+        
 
         RefreshWeaponVisual(item as WeaponData);
     }
@@ -235,12 +227,11 @@ public class WeaponVisualController : MonoBehaviour
 
     private void RefreshWeaponVisual(WeaponData weapon)
     {
-        Debug.Log($"[WeaponVisual] >>> RefreshWeaponVisual('{weapon?.ItemName ?? "null"}') en '{gameObject.name}'. " +
-                  $"placeholderWeapon = {(placeholderWeapon != null ? placeholderWeapon.name : "NULL")}");
+
 
         if (visualApplied && weapon == appliedWeapon)
         {
-            Debug.Log($"[WeaponVisual] >>> Sin cambios: '{weapon?.ItemName ?? "ninguna"}' ya esta aplicada en '{gameObject.name}'.");
+            
             return;
         }
 
@@ -301,18 +292,12 @@ public class WeaponVisualController : MonoBehaviour
                 (parentLossyScale.z != 0f ? 1f / parentLossyScale.z : 1f) * visualScaleMultiplier
             );
 
-            Debug.Log($"[WeaponVisual] >>> Prefab '{weapon.WeaponVisualPrefab.name}' instanciado " +
-                      $"como hijo de '{placeholderWeapon.name}' para '{weapon.ItemName}'. " +
-                      $"Escala del Cube padre: {parentLossyScale}, multiplicador: {visualScaleMultiplier} " +
-                      $"→ localScale final: {spawnedVisual.transform.localScale}. " +
-                      $"Posición mundial resultante: {spawnedVisual.transform.position}, " +
-                      $"activeInHierarchy = {spawnedVisual.activeInHierarchy}");
+         
         }
         else
         {
             SetCubeMeshVisible(true);
-            Debug.Log($"[WeaponVisual] >>> Cube placeholder activo para '{weapon.ItemName}' " +
-                      "(sin WeaponVisualPrefab asignado).");
+            
         }
     }
 
@@ -338,9 +323,7 @@ public class WeaponVisualController : MonoBehaviour
         // si algún padre en la cadena (Capsule, root, etc.) está desactivado.
         // SetActive(true) no falla ni avisa en ese caso — el objeto queda
         // técnicamente "activo" pero invisible igual.
-        Debug.Log($"[WeaponVisual] >>> SetCubeActive({active}) en '{placeholderWeapon.name}'. " +
-                  $"activeSelf = {placeholderWeapon.activeSelf}, " +
-                  $"activeInHierarchy = {placeholderWeapon.activeInHierarchy}");
+        
     }
 
     private void SetCubeMeshVisible(bool visible)

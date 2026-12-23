@@ -150,12 +150,7 @@ public class Enemy : Character
 
         enemyStats.SetEnemyLevel(target);
 
-        Debug.Log(
-            $"[EnemyLevel] {name} -> nivel {target} " +
-            $"(promedio {averagePlayerLevel}, desfase {levelOffset:+#;-#;0}) | " +
-            $"HP:{enemyStats.MaxHealth.Value:F0} " +
-            $"ATK:{enemyStats.Attack.Value:F0} " +
-            $"DEF:{enemyStats.Defense.Value:F0}");
+        
     }
 
     // =========================================================
@@ -281,8 +276,7 @@ public class Enemy : Character
 
                 player.AddExp(finalXP);
 
-                Debug.Log(
-                    $"[XP] {player.name} recibe {finalXP} XP");
+                
             }
         }
     }
@@ -369,9 +363,7 @@ public class Enemy : Character
                 player.AddGold(playerGold);
                 distributedGold += playerGold;
 
-                Debug.Log(
-                    $"[GoldReward] {player.name} recibe " +
-                    $"{playerGold} oro.");
+               
             }
         }
     }
@@ -431,10 +423,7 @@ public class Enemy : Character
         NetworkQuestManager.Instance.ReportEnemyKilled(
             enemyType);
 
-        Debug.Log(
-            $"[Enemy] Quest kill reportado: " +
-            $"{enemyType.DisplayName} " +
-            $"(ID: {enemyType.EnemyTypeID})");
+      
     }
 
     // =========================================================
@@ -466,8 +455,7 @@ public class Enemy : Character
                 ? enemyType.DisplayName
                 : "SIN TIPO";
 
-        Debug.Log(
-            $"[Enemy] Die -> {name} ({enemyTypeName})");
+        
 
         // =====================================================
         // GROUP
@@ -501,9 +489,7 @@ public class Enemy : Character
         }
         else
         {
-            Debug.Log(
-                $"[Enemy] Solicitando drops para {name}.",
-                this);
+           
 
             dropController.OnEnemyDied();
         }

@@ -224,7 +224,7 @@ public class InventoryUI : MonoBehaviour
 
         inventoryPanel?.SetActive(false);
 
-        Debug.Log("[InventoryUI] Inicializado para jugador local.");
+        
     }
 
     /// <summary>Layout limpio de los paneles de detalle (ver InventoryDetailLayout).</summary>
@@ -365,7 +365,8 @@ public class InventoryUI : MonoBehaviour
             SetTab(Tab.Items); // siempre arranca en la pestaña de Objetos
         }
 
-        Debug.Log($"[InventoryUI] {(isOpen ? "Abierto" : "Cerrado")}");
+     
+
     }
 
     /// <summary>
@@ -604,7 +605,6 @@ public class InventoryUI : MonoBehaviour
 
         UpdateDetailVisibility();
 
-        Debug.Log($"[InventoryUI] Seleccionado: {item.ItemName} x{qty}");
     }
 
     private void ClearDetail()
@@ -748,7 +748,7 @@ public class InventoryUI : MonoBehaviour
         }
         else
         {
-            Debug.Log($"[InventoryUI] Uso de consumible: {result}");
+            
         }
     }
 
@@ -856,7 +856,7 @@ public class InventoryUI : MonoBehaviour
 
         UpdateDetailVisibility();
 
-        Debug.Log($"[InventoryUI] Receta seleccionada: {(output != null ? output.ItemName : "???")}");
+        
     }
 
     private void BuildIngredientList(CraftingRecipeData recipe)
