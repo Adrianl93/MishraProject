@@ -133,7 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c8973ee438488754b9c894f3194ca403, type: 3}
   color: {r: 1, g: 1, b: 1, a: 1}
   size: 20
   maxDistance: 400

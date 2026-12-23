@@ -12722,6 +12722,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 669107177}
     m_Modifications:
     - target: {fileID: -1022684393891638919, guid: 4dc445c32a10c3641afbde888247c01e, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 21300000, guid: dd0a35ae4f58dda42af0e8f7d4d206ef, type: 3}
+    - target: {fileID: -1022684393891638919, guid: 4dc445c32a10c3641afbde888247c01e, type: 3}
       propertyPath: maxDistance
       value: 400
       objectReference: {fileID: 0}
@@ -43648,6 +43652,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 669107177}
     m_Modifications:
     - target: {fileID: -1022684393891638919, guid: 4dc445c32a10c3641afbde888247c01e, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 21300000, guid: 879c1606616120049b9b8bf137527ee0, type: 3}
+    - target: {fileID: -1022684393891638919, guid: 4dc445c32a10c3641afbde888247c01e, type: 3}
       propertyPath: clampToEdge
       value: 1
       objectReference: {fileID: 0}
@@ -45577,6 +45585,7 @@ SceneRoots:
   - {fileID: 1343107894}
   - {fileID: 1098273796}
   - {fileID: 56383458}
+  - {fileID: 669107177}
   - {fileID: 1354952807}
   - {fileID: 1077262809}
   - {fileID: 1201234281}
@@ -45584,4 +45593,3 @@ SceneRoots:
   - {fileID: 1094295876}
   - {fileID: 913885394}
   - {fileID: 1598571557}
-  - {fileID: 669107177}
