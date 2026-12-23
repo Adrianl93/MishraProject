@@ -63,5 +63,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1b6b5b2210c9b4880ba6ada6924366, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2551971461484437990}
   m_SourcePrefab: {fileID: 100100000, guid: ce1b6b5b2210c9b4880ba6ada6924366, type: 3}
+--- !u!1 &3226107521418819832 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ce1b6b5b2210c9b4880ba6ada6924366, type: 3}
+  m_PrefabInstance: {fileID: 2306975932758312361}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2551971461484437990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3226107521418819832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd48ddce3824cde45b71e236b626cce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CompassMarker
+  icon: {fileID: 0}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  size: 20
+  maxDistance: 400
+  clampToEdge: 0
+  isPlace: 1
+  visitRadius: 20
+  areaSize: {x: 0, y: 0}
+  unvisitedColor: {r: 0.55, g: 0.55, b: 0.55, a: 0.85}
+  visitedColor: {r: 0.95, g: 0.82, b: 0.5, a: 1}

@@ -206,7 +206,7 @@ public class CompassBar : MonoBehaviour
             float limit = Mathf.Max(0f, half - marker.size * scale);
 
             bool inRange = marker.maxDistance <= 0f || distance <= marker.maxDistance;
-            bool visible = !isOwn && !insideArea && inRange && (marker.clampToEdge || Mathf.Abs(x) <= half);
+            bool visible = !marker.Hidden && !isOwn && !insideArea && inRange && (marker.clampToEdge || Mathf.Abs(x) <= half);
             image.enabled = visible;
             if (!visible) continue;
 

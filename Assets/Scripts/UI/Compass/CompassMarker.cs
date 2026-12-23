@@ -36,6 +36,9 @@ public class CompassMarker : MonoBehaviour
     private static readonly HashSet<string> visitedPlaces = new HashSet<string>();
     private string placeId;
 
+    /// <summary>Permite que un marcador especial se oculte (por ejemplo, un cofre abierto).</summary>
+    public virtual bool Hidden => false;
+
     public bool Visited => visitedPlaces.Contains(placeId);
     public Color CurrentColor => !isPlace ? color : (Visited ? visitedColor : unvisitedColor);
 
