@@ -3,6 +3,7 @@ using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Comerciante. En todas las máquinas maneja la interacción; en el servidor además
@@ -17,8 +18,9 @@ public class MerchantNPC : MonoBehaviour
     [Header("Tienda")]
     [SerializeField, Min(10f)] private float rotationSeconds = 300f;
     [SerializeField, Min(1)] private int stockSize = 12;
-    [Tooltip("Rareza máxima de las armas que vende. Las superiores solo se consiguen jugando.")]
-    [SerializeField] private ItemRarity maxWeaponRarity = ItemRarity.Uncommon;
+    [Tooltip("Rareza máxima del equipo que vende. Lo superior solo se consigue jugando.")]
+    [SerializeField, FormerlySerializedAs("maxWeaponRarity")]
+    private ItemRarity maxEquipmentRarity = ItemRarity.Uncommon;
 
     public static MerchantNPC Instance { get; private set; }
     public string NpcName => npcName;
@@ -61,7 +63,7 @@ public class MerchantNPC : MonoBehaviour
         used.Clear();
 
         var pool = ItemDatabase.Instance.GetAll()
-            .Where(i => i != null && !(i is WeaponData && i.Rarity > maxWeaponRarity))
+            .Where(i => i != null && !(i is IEquippable && i.Rarity > maxEquipmentRarity))
             .ToList();
 
         while (stock.Count < stockSize && pool.Count > 0)

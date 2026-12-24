@@ -8,6 +8,11 @@ public static class LocalizationTable
 {
     public static readonly Dictionary<string, string> SpanishToEnglish = new()
     {
+        { "Todas", "All" },
+        { "{0} de Aprendiz", "Apprentice {0}" },
+        { "{0} de Jade", "Jade {0}" },
+        { "{0} con Runas", "Runic {0}" },
+        { "{0} del Alba", "Dawn {0}" },
         { "Seleccionaste {0}. Podés iniciar cuando todos estén listos.", "You selected {0}. You can start when everyone is ready." },
         { "Seleccionaste {0}. Confirmá cuando estés listo.", "You selected {0}. Confirm when you are ready." },
         { "Jugadores listos: {0}/{1}. Podés iniciar.", "Players ready: {0}/{1}. You can start." },
