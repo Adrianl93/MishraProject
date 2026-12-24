@@ -123,6 +123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
   feedbackExtraHeight: 0
+  knockbackMultiplier: 1
 --- !u!114 &96072967637355400
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,7 +200,6 @@ MonoBehaviour:
   fallbackStaminaCost: 25
   fallbackMagicManaCost: 900
   attackConeAngle: 60
-  sphereCastRadius: 0.8
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -708,7 +708,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: eaf88dba3f84e6b4d90c0711cca36086, type: 3}
   color: {r: 0.047008447, g: 0.3490566, b: 0.04116233, a: 1}
   size: 30
-  maxDistance: 200
+  maxDistance: 2000
   clampToEdge: 1
   isPlace: 0
   visitRadius: 8

@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 597364494
+      value: 2614564872
       objectReference: {fileID: 0}
     - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash

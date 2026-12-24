@@ -1128,12 +1128,35 @@ public class InventoryUI : MonoBehaviour
             }
             else
             {
-                // Fallback: solo texto (comportamiento anterior)
+                const float countWidth = 50f;   // columna de la cantidad
+                const float gap = 2f;          // separación entre nombre y cantidad
+
+                // Nombre: deja libre la columna derecha y baja de renglón si no entra.
                 var line = Instantiate(ingredientLinePrefab, ingredientListContainer);
-                line.text = $"{ing.item.ItemName}<pos=62%><color=#{CountHex(have >= ing.quantity)}>{have} / {ing.quantity}</color>";
+                line.text = ing.item.ItemName;
                 line.color = UITheme.Current != null ? UITheme.Current.textPrimary : sufficientColor;
+                line.enableAutoSizing = true;
+                line.fontSizeMin = 18f;
+                line.fontSizeMax = 22f;
                 line.fontSize = 22f;
                 line.alignment = TextAlignmentOptions.TopLeft;
+                line.textWrappingMode = TextWrappingModes.NoWrap;
+                line.margin = new Vector4(0f, 0f, countWidth + gap, 6f);
+
+                // Cantidad: texto aparte, pegado a la derecha.
+                var count = Instantiate(ingredientLinePrefab, line.transform);
+                count.text = $"<color=#{CountHex(have >= ing.quantity)}>{have} / {ing.quantity}</color>";
+                count.fontSize = 22f;
+                count.alignment = TextAlignmentOptions.TopRight;
+                count.margin = Vector4.zero;
+
+                var rect = count.rectTransform;
+                rect.anchorMin = new Vector2(1f, 0f);
+                rect.anchorMax = Vector2.one;
+                rect.pivot = new Vector2(1f, 0.5f);
+                rect.anchoredPosition = new Vector2(22f, 0f);// antes Vector2.zero
+                rect.sizeDelta = new Vector2(countWidth, 0f);
+
                 ingredientLineInstances.Add(line.gameObject);
             }
         }
