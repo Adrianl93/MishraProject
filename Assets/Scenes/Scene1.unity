@@ -7494,7 +7494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedText
   style: 1
-  keepFontSize: 0
+  keepFontSize: 1
   keepColor: 0
 --- !u!114 &307357867
 MonoBehaviour:
