@@ -50,7 +50,7 @@ public static class QuestTextUtil
                     break;
 
                 case QuestRewardType.Item:
-                    string itemName = reward.item != null ? reward.item.name : "Objeto";
+                    string itemName = reward.item != null ? reward.item.ItemName : "Objeto";
                     parts.Add($"{itemName} x{reward.amount}");
                     break;
             }

@@ -27,7 +27,6 @@ public class PlayerCombatController : NetworkBehaviour
 
     [Header("Melee Hit Validation")]
     [SerializeField] private float attackConeAngle = 60f;
-    [SerializeField] private float sphereCastRadius = 0.8f;
     [SerializeField] private LayerMask enemyLayer;
 
     [Tooltip("Cuantos enemigos puede golpear a la vez un ataque melee basico (1 = como antes, uno solo).")]

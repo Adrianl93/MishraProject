@@ -322,6 +322,8 @@ public class PlayerCrosshair : NetworkBehaviour
 
     private void DrawWarningText(string text, float cx, float y, float alpha)
     {
+        text = Loc.T(text); // IMGUI no pasa por TextMeshPro
+
         if (warningStyle == null)
         {
             warningStyle = new GUIStyle(GUI.skin.label)

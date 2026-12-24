@@ -110,7 +110,7 @@ public class InventoryContextMenu : MonoBehaviour
             if (other == player || !other.IsSpawned) continue;
 
             ulong targetId = other.NetworkObjectId;
-            string label = other.ClassData != null ? other.ClassData.name : "Compañero";
+            string label = other.ClassData != null ? other.ClassData.DisplayName : "Compañero";
 
             foreach (int amount in amounts)
                 AddOption($"Enviar {amount} a {label} (J{other.OwnerClientId + 1})",

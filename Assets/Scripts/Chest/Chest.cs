@@ -153,7 +153,7 @@ public class Chest : NetworkBehaviour
         }
 
         InteractionPromptUI.Show(
-            this, $"{chestName} [{interactKey}]");
+            this, $"[{interactKey}] Interactuar");
 
         if (Keyboard.current != null &&
             Keyboard.current[interactKey].wasPressedThisFrame)

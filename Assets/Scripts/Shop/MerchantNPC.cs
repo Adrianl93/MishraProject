@@ -17,6 +17,8 @@ public class MerchantNPC : MonoBehaviour
     [Header("Tienda")]
     [SerializeField, Min(10f)] private float rotationSeconds = 300f;
     [SerializeField, Min(1)] private int stockSize = 12;
+    [Tooltip("Rareza máxima de las armas que vende. Las superiores solo se consiguen jugando.")]
+    [SerializeField] private ItemRarity maxWeaponRarity = ItemRarity.Uncommon;
 
     public static MerchantNPC Instance { get; private set; }
     public string NpcName => npcName;
@@ -58,7 +60,9 @@ public class MerchantNPC : MonoBehaviour
         stock.Clear();
         used.Clear();
 
-        var pool = ItemDatabase.Instance.GetAll().Where(i => i != null).ToList();
+        var pool = ItemDatabase.Instance.GetAll()
+            .Where(i => i != null && !(i is WeaponData && i.Rarity > maxWeaponRarity))
+            .ToList();
 
         while (stock.Count < stockSize && pool.Count > 0)
         {

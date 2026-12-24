@@ -55,7 +55,7 @@ public class QuestGiverNPC : MonoBehaviour
             return;
         }
 
-        ui.SetPrompt(this, $"[{interactKey}] hablar con {npcName}");
+        ui.SetPrompt(this, $"[{interactKey}] Hablar con {npcName}");
 
         if (Keyboard.current != null &&
             Keyboard.current[interactKey].wasPressedThisFrame)

@@ -255,7 +255,7 @@ public class ShopUI : MonoBehaviour
         int price = PriceOf(ItemDatabase.Instance.Get(selectedId));
         if (gold.Gold < price)
         {
-            ShowWarning($"¡Oro insuficiente!\nTe faltan {price - gold.Gold} de oro.");
+            ShowWarning($"¡Oro insuficiente!\nTe faltan {price - gold.Gold}.");
             return;
         }
 

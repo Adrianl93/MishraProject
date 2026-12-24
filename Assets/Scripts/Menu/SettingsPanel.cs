@@ -17,6 +17,7 @@ public class SettingsPanel : MonoBehaviour
     private GameObject root;
     private Slider sGeneral, sMusica, sEfectos, sInterfaz;
     private Button fullscreenButton;
+    private Button languageButton;
 
     public static void Show()
     {
@@ -41,7 +42,7 @@ public class SettingsPanel : MonoBehaviour
 
     private void Build(Transform canvas)
     {
-        RectTransform panel = MenuUIKit.NewModal(canvas, "SettingsPanel", 940f, 700f, out root);
+        RectTransform panel = MenuUIKit.NewModal(canvas, "SettingsPanel", 940f, 780f, out root);
 
         var title = MenuUIKit.NewText("Title", panel, "Configuraciones", UITheme.TextStyle.Heading, 44f,
             MenuUIKit.Gold, TMPro.TextAlignmentOptions.Center);
@@ -62,6 +63,10 @@ public class SettingsPanel : MonoBehaviour
         var videoHeader = MenuUIKit.NewText("VideoHeader", panel, "Pantalla", UITheme.TextStyle.Body, 24f,
             MenuUIKit.TextSoft, TMPro.TextAlignmentOptions.MidlineLeft);
         MenuUIKit.Size(videoHeader.gameObject, -1f, 32f);
+
+        languageButton = MenuUIKit.NewButton(panel, "", 56f, ToggleLanguage, 24f);
+        RefreshLanguageLabel();
+        MenuUIKit.NewSpacer(panel, 6f);
 
         fullscreenButton = MenuUIKit.NewButton(panel, "", 56f, ToggleFullscreen, 24f);
         RefreshFullscreenLabel();
@@ -112,7 +117,17 @@ public class SettingsPanel : MonoBehaviour
         MenuUIKit.SetSliderSilently(sEfectos,  AudioManager.GetVolume(AudioCategory.Efectos));
         MenuUIKit.SetSliderSilently(sInterfaz, AudioManager.GetVolume(AudioCategory.Interfaz));
         RefreshFullscreenLabel();
+        RefreshLanguageLabel();
     }
+
+    private void ToggleLanguage()
+    {
+        Loc.SetEnglish(!Loc.IsEnglish);
+        RefreshLanguageLabel();
+    }
+
+    private void RefreshLanguageLabel()
+        => MenuUIKit.SetButtonLabel(languageButton, Loc.IsEnglish ? "Language: English" : "Idioma: Español");
 
     private void ResetDefaults()
     {
