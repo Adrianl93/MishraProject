@@ -10,7 +10,7 @@ using UnityEngine.UI;
 public class PotionHUD : MonoBehaviour
 {
     private const float SlotSize = 84f;
-    private static readonly Vector2 Position = new Vector2(-150f, 150f); // desde abajo a la derecha
+    private static readonly Vector2 Position = new Vector2(-40f, 310f); // en columna, encima del ataque especial
 
     private static PotionHUD instance;
 
@@ -154,6 +154,7 @@ public class PotionHUD : MonoBehaviour
         var scaler = gameObject.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f; // igual que el HUD del ataque especial, para que no se encimen
         gameObject.AddComponent<GraphicRaycaster>();
 
         var slot = new GameObject("Slot", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -172,7 +173,7 @@ public class PotionHUD : MonoBehaviour
         icon.raycastTarget = false;
         ((RectTransform)iconObject.transform).sizeDelta = new Vector2(SlotSize - 16f, SlotSize - 16f);
 
-        NewText(slot.transform, new Vector2(0f, 1f), new Vector2(16f, -16f), 24f).text = "1";
+        NewText(slot.transform, new Vector2(0f, 1f), new Vector2(16f, -16f), 24f).text = "[1]";
         countText = NewText(slot.transform, new Vector2(1f, 0f), new Vector2(-18f, 16f), 26f);
         actionText = NewText(slot.transform, new Vector2(0.5f, 0f), new Vector2(0f, -18f), 22f);
     }

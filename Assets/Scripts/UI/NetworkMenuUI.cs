@@ -97,7 +97,7 @@ public class NetworkMenuUI : MonoBehaviour
 
         if (lanIPInput != null) lanIPInput.text = DEFAULT_IP;
         if (lanPortInput != null) lanPortInput.text = DEFAULT_PORT.ToString();
-        if (playerNameInput != null) playerNameInput.text = "Jugador";
+        if (playerNameInput != null) playerNameInput.text = Loc.T("Jugador");
 
         SetLoading(false);
         HideRoomCode();
