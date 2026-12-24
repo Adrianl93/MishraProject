@@ -786,8 +786,12 @@ public class InventoryUI : MonoBehaviour
 
         PrepareRecipeContainer();
 
+        CreateRarityFilter();
+
+        // El filtro de calidad solo afecta al equipo: pociones y demás se ven siempre.
         var groups = db.GetAll()
             .Where(r => r != null)
+            .Where(r => rarityFilter == null || r.Output is not IEquippable || r.Output.Rarity == rarityFilter)
             .GroupBy(r => SectionOf(r.Output))
             .OrderBy(g => SectionOrder(g.Key));
 
@@ -844,6 +848,62 @@ public class InventoryUI : MonoBehaviour
             list.childForceExpandWidth = true;
             list.childForceExpandHeight = false;
         }
+    }
+
+    private ItemRarity? rarityFilter; // null = todas
+
+    private void CreateRarityFilter()
+    {
+        var row = new GameObject("RarityFilter", typeof(RectTransform));
+        row.transform.SetParent(recipeGridContainer, false);
+        var layout = row.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = 6f;
+        layout.childControlWidth = layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout.childForceExpandHeight = true;
+        row.AddComponent<LayoutElement>().preferredHeight = 36f;
+        recipeSections.Add(row);
+
+        AddFilterButton(row.transform, "Todas", null);
+        foreach (var rarity in new[] { ItemRarity.Uncommon, ItemRarity.Rare, ItemRarity.Epic, ItemRarity.Legendary })
+            AddFilterButton(row.transform, RarityLabel(rarity), rarity);
+    }
+
+    private static string RarityLabel(ItemRarity rarity) => rarity switch
+    {
+        ItemRarity.Uncommon => "Poco común",
+        ItemRarity.Rare => "Raro",
+        ItemRarity.Epic => "Épico",
+        _ => "Legendario"
+    };
+
+    private void AddFilterButton(Transform row, string label, ItemRarity? value)
+    {
+        var go = new GameObject(label, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(row, false);
+        go.GetComponent<Image>().color = rarityFilter == value
+            ? new Color(0.55f, 0.42f, 0.18f, 1f)
+            : new Color(0.20f, 0.17f, 0.12f, 1f);
+        go.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            rarityFilter = value;
+            RefreshRecipeGrid();
+        });
+
+        var textObject = new GameObject("Label", typeof(RectTransform));
+        textObject.transform.SetParent(go.transform, false);
+        var rect = (RectTransform)textObject.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+
+        var text = textObject.AddComponent<TextMeshProUGUI>();
+        text.text = label;
+        text.enableAutoSizing = true;
+        text.fontSizeMin = 12f;
+        text.fontSizeMax = 18f;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = value.HasValue ? RarityFrame.ColorOf(value.Value) : Color.white;
+        text.raycastTarget = false;
     }
 
     private Transform CreateRecipeSection(string title)
