@@ -2,7 +2,7 @@
 using UnityEngine;
 using Unity.Netcode;
 
-public class Player : Character
+public partial class Player : Character
 {
     [SerializeField] private PlayerClassData classData;
 
@@ -166,6 +166,9 @@ public class Player : Character
             stats.OnLevelChanged -= HandleLevelChanged;
             PlayerLevelEvents.RaisePlayerLeft(this);
         }
+
+        if (IsOwner)
+            PotionHUD.Detach();
 
         base.OnNetworkDespawn();
     }
@@ -439,6 +442,8 @@ public class Player : Character
         // Esperar un frame extra para que el transform
         // esté en su posición final.
         yield return null;
+
+        PotionHUD.Attach(this);
 
         // Inicializar el inventario después para que la cámara
         // de preview reciba el transform correctamente posicionado.

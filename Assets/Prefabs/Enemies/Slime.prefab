@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4124542001
+  GlobalObjectIdHash: 3556515244
   InScenePlacedSourceGlobalObjectIdHash: 4124542001
   DeferredDespawnTick: 0
   Ownership: 1
@@ -367,6 +367,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
+  feedbackExtraHeight: 0
+  knockbackMultiplier: 1
 --- !u!114 &6796842581716150123
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -512,7 +514,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBarSpawner
   ShowTopMostFoldoutHeaderGroup: 1
-  barOffset: {x: 0, y: 0}
+  barOffset: {x: 0, y: -0.5}
+  barWidth: 102
 --- !u!114 &-3368698729655879383
 MonoBehaviour:
   m_ObjectHideFlags: 0

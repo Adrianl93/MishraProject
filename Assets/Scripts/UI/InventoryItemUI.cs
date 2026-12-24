@@ -7,7 +7,8 @@ using TMPro;
 /// Celda individual en la grilla de items del inventario.
 /// Muestra el icono y la cantidad. Al hacer click notifica al InventoryUI.
 /// </summary>
-public class InventoryItemUI : MonoBehaviour, IPointerClickHandler
+public class InventoryItemUI : MonoBehaviour, IPointerClickHandler,
+                               IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Referencias")]
     [SerializeField] private Image iconImage;
@@ -44,6 +45,17 @@ public class InventoryItemUI : MonoBehaviour, IPointerClickHandler
     {
         if (selectionHighlight != null)
             selectionHighlight.enabled = selected;
+    }
+
+    public static InventoryItemUI Hovered { get; private set; }
+    public ItemData Item => itemData;
+    public int Quantity => quantity;
+
+    public void OnPointerEnter(PointerEventData eventData) => Hovered = this;
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (Hovered == this) Hovered = null;
     }
 
     public void OnPointerClick(PointerEventData eventData)

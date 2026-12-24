@@ -6,11 +6,11 @@ using UnityEngine.UI;
 public class EnemyOverheadBar : MonoBehaviour
 {
     // ---- Ajustes ----
-    private const float NormalWidth = 130f;
-    private const float BossWidth = 260f;
-    private const float BarHeight = 11f;
+    public const float NormalWidth = 130f;
+    public const float BossWidth = 260f;
+    public const float BarHeight = 11f;
     private const float NameHeight = 18f;
-    private const float PixelsToMeters = 0.01f;
+    public const float PixelsToMeters = 0.01f;
 
     private const float ShowNearDistance = 14f;
     private const float ShowHurtDistance = 30f;
@@ -27,6 +27,7 @@ public class EnemyOverheadBar : MonoBehaviour
     private float height = 2.2f;
     private bool isBoss;
     private string enemyName;
+    private float customWidth; // 0 = ancho automático
 
     private Camera cam;
     private Canvas canvas;
@@ -47,7 +48,8 @@ public class EnemyOverheadBar : MonoBehaviour
     public static EnemyOverheadBar Create(
     CharacterStatsSyncController sync,
     Transform target,
-    Vector2 offset = default)
+    Vector2 offset = default,
+    float width = 0f)
     {
         var go = new GameObject("EnemyOverheadBar");
 
@@ -57,6 +59,7 @@ public class EnemyOverheadBar : MonoBehaviour
         var bar = go.AddComponent<EnemyOverheadBar>();
 
         bar.positionOffset = offset;
+        bar.customWidth = width;
         bar.Init(sync, target);
 
         return bar;
@@ -96,7 +99,7 @@ public class EnemyOverheadBar : MonoBehaviour
         sync.NetLevel.OnValueChanged += OnLevelChanged;
     }
 
-    private static float MeasureHeight(Transform t)
+    public static float MeasureHeight(Transform t)
     {
         bool found = false;
         Bounds bounds = new Bounds(t.position, Vector3.zero);
@@ -132,7 +135,7 @@ public class EnemyOverheadBar : MonoBehaviour
 
     private void Build()
     {
-        float width = isBoss ? BossWidth : NormalWidth;
+        float width = customWidth > 0f ? customWidth : (isBoss ? BossWidth : NormalWidth);
         float totalHeight = NameHeight + BarHeight + 4f;
 
         canvas = gameObject.AddComponent<Canvas>();
@@ -360,7 +363,13 @@ public class EnemyOverheadBar : MonoBehaviour
             Mathf.Clamp(distance / 9f, 0.8f, MaxDistanceScale) *
             (isBoss ? 1.2f : 1f);
 
-        transform.localScale = Vector3.one * scale;
+        // La barra es hija del enemigo: se compensa su escala para que
+        // el tamaño no dependa de lo grande o chico que sea el modelo.
+        Vector3 parentScale = target.lossyScale;
+        transform.localScale = new Vector3(
+            scale / Mathf.Max(0.01f, Mathf.Abs(parentScale.x)),
+            scale / Mathf.Max(0.01f, Mathf.Abs(parentScale.y)),
+            scale / Mathf.Max(0.01f, Mathf.Abs(parentScale.z)));
 
         // --- Visibilidad ---
         float health = sync.NetHealth.Value;

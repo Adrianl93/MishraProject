@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1857111201114150954
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 3294719299
+      objectReference: {fileID: 0}
+    - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2614564872
+      objectReference: {fileID: 0}
+    - target: {fileID: 5889998093977944252, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_Name
+      value: "Bart\xF3 merchant"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 386.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 116.17596
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 695.76
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.5671609
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.823607
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -249.10501
+      objectReference: {fileID: 0}
+    - target: {fileID: 6554613928196364806, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 635677477610642119, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5889998093977944252, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 931581773320280473}
+  m_SourcePrefab: {fileID: 100100000, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+--- !u!1 &5222120319019800726 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5889998093977944252, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+  m_PrefabInstance: {fileID: 1857111201114150954}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &931581773320280473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5222120319019800726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bef5738bf333975419c1d29bdc267680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MerchantNPC
+  npcName: "Bart\xF3"
+  interactionRange: 5
+  interactKey: 19
+  rotationSeconds: 300
+  stockSize: 12

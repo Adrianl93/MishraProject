@@ -54,6 +54,7 @@ public class InventoryStore : IInventory, IBatchable
     public bool AddItem(ItemData item, int amount = 1)
     {
         if (item == null || amount <= 0) return false;
+        if (!CanAdd(item, amount)) return false; // nunca agregar a medias
 
         if (item.Stackable)
             return AddStackable(item, amount);
@@ -73,6 +74,18 @@ public class InventoryStore : IInventory, IBatchable
     /// slots, igual que ya hacían GetQuantity/HasItem. Todo o nada: si el
     /// total no alcanza, no se toca ningún slot.
     /// </summary>
+    public bool CanAdd(ItemData item, int amount)
+    {
+        if (item == null || amount <= 0) return false;
+        int freeSlots = maxSlots - slots.Count;
+        if (!item.Stackable) return freeSlots > 0;
+
+        int space = freeSlots * item.MaxStack;
+        foreach (var s in slots)
+            if (s.item == item) space += Math.Max(0, item.MaxStack - s.quantity);
+        return space >= amount;
+    }
+
     public bool RemoveItem(ItemData item, int amount = 1)
     {
         if (item == null || amount <= 0) return false;

@@ -39,6 +39,8 @@ public class ItemDatabase : ScriptableObject
         Debug.Log($"[ItemDatabase] {byId.Count} items registrados.");
     }
 
+    public System.Collections.Generic.IReadOnlyList<ItemData> GetAll() => allItems;
+
     public ItemData Get(int id)          => byId.TryGetValue(id, out var v) ? v : null;
     public int      GetId(ItemData data) => toId.TryGetValue(data, out var v) ? v : -1;
 }
