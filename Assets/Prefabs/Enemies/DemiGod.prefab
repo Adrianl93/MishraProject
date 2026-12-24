@@ -390,6 +390,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageReceiver
   ShowTopMostFoldoutHeaderGroup: 1
+  feedbackExtraHeight: 0
+  knockbackMultiplier: 1
 --- !u!114 &6226274449007132475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -536,6 +538,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBarSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   barOffset: {x: 0, y: 0}
+  barWidth: 200
 --- !u!114 &-7363812818642782310
 MonoBehaviour:
   m_ObjectHideFlags: 0

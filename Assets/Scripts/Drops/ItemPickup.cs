@@ -41,6 +41,42 @@ public class ItemPickup : NetworkBehaviour
         quantity = qty;
     }
 
+    // ---- Objetos soltados por un jugador ----
+
+    private readonly NetworkVariable<int> droppedItemId = new(-1);
+    private Player dropper;          // no lo recoge hasta que se aleje
+    private bool droppedByPlayer;    // no cuenta para misiones (evita soltar y recoger)
+    private Transform droppedVisual;
+
+    public void SetupDrop(ItemData data, int qty, Player owner)
+    {
+        Setup(data, qty);
+        dropper = owner;
+        droppedByPlayer = true;
+    }
+
+    private void CreateDroppedVisual()
+    {
+        ItemData data = ItemDatabase.Instance != null ? ItemDatabase.Instance.Get(droppedItemId.Value) : null;
+        if (data == null || data.Icon == null) return;
+
+        var go = new GameObject("DroppedIcon");
+        go.transform.SetParent(transform, false);
+        go.AddComponent<SpriteRenderer>().sprite = data.Icon;
+        go.transform.localScale = Vector3.one * (0.7f / Mathf.Max(0.01f, data.Icon.bounds.size.y));
+        droppedVisual = go.transform;
+    }
+
+    private void LateUpdate()
+    {
+        if (droppedVisual != null && Camera.main != null)
+            droppedVisual.rotation = Camera.main.transform.rotation;
+
+        if (IsServer && dropper != null &&
+            Vector3.Distance(dropper.transform.position, transform.position) > pickupRadius + 1f)
+            dropper = null;
+    }
+
     public void SetQuantity(int qty)
     {
         quantity = qty;
@@ -88,6 +124,12 @@ public class ItemPickup : NetworkBehaviour
         // En OnNetworkSpawn la posicion ya es la correcta en todas las maquinas.
         startPosition = transform.position;
         positionCaptured = true;
+
+        if (IsServer && droppedByPlayer && ItemDatabase.Instance != null)
+            droppedItemId.Value = ItemDatabase.Instance.GetId(itemData);
+
+        if (droppedItemId.Value >= 0)
+            CreateDroppedVisual();
     }
 
     private void Update()
@@ -126,7 +168,7 @@ public class ItemPickup : NetworkBehaviour
 
         Player player = other.GetComponent<Player>();
 
-        if (player == null)
+        if (player == null || player == dropper)
             return;
 
         if (!player.GetInventory().AddItem(itemData, quantity))
@@ -160,7 +202,7 @@ public class ItemPickup : NetworkBehaviour
 
         // Misiones: cuenta como item encontrado. Va despues del auto-equipado porque, si la mision
         // se completa, retira el item del inventario (y lo desequipa si hace falta).
-        if (NetworkQuestManager.Instance != null)
+        if (!droppedByPlayer && NetworkQuestManager.Instance != null)
             NetworkQuestManager.Instance.ReportItemCollected(itemData, quantity, player);
 
         PlayPickupAnimationClientRpc(player.OwnerClientId);

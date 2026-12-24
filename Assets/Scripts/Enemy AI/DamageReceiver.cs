@@ -12,6 +12,9 @@ public class DamageReceiver : NetworkBehaviour
              "0 = altura automatica segun su collider (tope de 4 m).")]
     [SerializeField] private float feedbackExtraHeight = 0f;
 
+    [Tooltip("Cuánto retrocede al recibir un golpe. 0 = no retrocede (útil para jefes).")]
+    [SerializeField, Min(0f)] private float knockbackMultiplier = 1f;
+
     private Dictionary<Character, float> damageContributors
         = new Dictionary<Character, float>();
 
@@ -89,6 +92,9 @@ public class DamageReceiver : NetworkBehaviour
 
         character.HandleDamaged(attacker);
 
+        if (!killed && attacker != null)
+            HitReaction.For(character).Knockback(attacker.transform.position, heavy, knockbackMultiplier);
+
         if (killed)
         {
             Debug.Log($"<color=magenta>[Damage] {character.name} MURIO</color>");
@@ -130,6 +136,9 @@ public class DamageReceiver : NetworkBehaviour
         ulong attackerId,
         Vector3 point)
     {
+        if (character != null && !Application.isBatchMode)
+            HitReaction.For(character).Flash(heavy);
+
         HitFeedback.Play(character, dealt, crit, heavy, killed, attackerId, point);
     }
 }

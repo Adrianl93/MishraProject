@@ -30,6 +30,11 @@ public class ItemData : ScriptableObject
     [Tooltip("Maná que restaura al usarlo. 0 = no restaura.")]
     [SerializeField, Min(0f)] private float manaRestore = 0f;
 
+    [Header("Tienda")]
+    [Tooltip("Precio de compra en oro. 0 = automático según tipo y rareza.")]
+    [SerializeField, Min(0)] private int price = 0;
+    public int Price => price;
+
     public float HealthRestore => healthRestore;
     public float ManaRestore => manaRestore;
 

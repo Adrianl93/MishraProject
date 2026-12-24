@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -289,11 +290,20 @@ public class InventoryUI : MonoBehaviour
         if (localPlayer == null) return;
 
         // Con el cartel de mejoras abierto el inventario no se abre encima (se pelearían por el mouse).
-        if (Keyboard.current.tabKey.wasPressedThisFrame && !SkillUpgradeOfferUI.IsOpen)
+        if (Keyboard.current.tabKey.wasPressedThisFrame && !SkillUpgradeOfferUI.IsOpen && !ShopUI.IsOpen)
             ToggleInventory();
         // Esc solo CIERRA (nunca abre). PauseMenu no se abre con este mismo Esc porque ve el input bloqueado.
         else if (isOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
             ToggleInventory();
+
+        // Clic con la rueda sobre un objeto: menú Soltar / Enviar.
+        if (isOpen && currentTab == Tab.Items &&
+            Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame &&
+            InventoryItemUI.Hovered != null && InventoryItemUI.Hovered.isActiveAndEnabled)
+        {
+            var cell = InventoryItemUI.Hovered;
+            InventoryContextMenu.Show(localPlayer, cell.Item, cell.Quantity);
+        }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         // DEBUG: F9 con el inventario abierto = +5 de cada material.
@@ -341,6 +351,7 @@ public class InventoryUI : MonoBehaviour
     {
         isOpen = !isOpen;
         IsOpen = isOpen;
+        InventoryContextMenu.Hide();
         AudioManager.PlayUI(isOpen ? UISound.PanelOpen : UISound.PanelClose);
         inventoryPanel?.SetActive(isOpen);
         SetHudVisible(!isOpen);
@@ -388,6 +399,7 @@ public class InventoryUI : MonoBehaviour
     private void SetTab(Tab tab)
     {
         currentTab = tab;
+        InventoryContextMenu.Hide();
 
         // Resalta con el tema la pestaña activa (Objetos / Crafteo).
         ThemedSelection.Set(itemsTabButton, tab == Tab.Items);
@@ -633,7 +645,7 @@ public class InventoryUI : MonoBehaviour
     /// solo sus modificadores de stats (Ataque, Rango de ataque, etc.).
     /// Para consumibles devuelve sus efectos. Devuelve "" si el item no es ninguno de los dos.
     /// </summary>
-    private static string BuildItemStats(ItemData item)
+    public static string BuildItemStats(ItemData item)
     {
         if (item.IsUsableConsumable) return BuildConsumableStats(item);
 
@@ -760,6 +772,8 @@ public class InventoryUI : MonoBehaviour
     {
         foreach (var ui in recipeUIs) Destroy(ui.gameObject);
         recipeUIs.Clear();
+        foreach (var section in recipeSections) Destroy(section);
+        recipeSections.Clear();
         selectedRecipe = null;
         selectedRecipeId = -1;
 
@@ -770,22 +784,120 @@ public class InventoryUI : MonoBehaviour
             return;
         }
 
-        foreach (var recipe in db.GetAll())
-        {
-            if (recipe == null) continue;
+        PrepareRecipeContainer();
 
-            int id = db.GetId(recipe);
-            var cell = Instantiate(recipeCellPrefab, recipeGridContainer);
-            cell.Setup(recipe, id, CanCraft(recipe));
-            cell.OnSelected += ShowCraftingDetail;
-            recipeUIs.Add(cell);
+        var groups = db.GetAll()
+            .Where(r => r != null)
+            .GroupBy(r => SectionOf(r.Output))
+            .OrderBy(g => SectionOrder(g.Key));
+
+        foreach (var group in groups)
+        {
+            Transform sectionGrid = CreateRecipeSection(group.Key);
+
+            // Dentro de cada clase: arma, armadura, accesorios; de menor a mayor rareza.
+            var ordered = group
+                .OrderBy(r => r.Output is IEquippable e ? (int)e.Slot : int.MaxValue)
+                .ThenBy(r => r.Output != null ? (int)r.Output.Rarity : 0);
+
+            foreach (var recipe in ordered)
+            {
+                var cell = Instantiate(recipeCellPrefab, sectionGrid);
+                cell.Setup(recipe, db.GetId(recipe), CanCraft(recipe));
+                cell.OnSelected += ShowCraftingDetail;
+                recipeUIs.Add(cell);
+            }
         }
     }
 
-    /// <summary>
-    /// Se llama cuando cambia el inventario o el oro: re-evalúa qué recetas
-    /// se pueden craftear sin reconstruir toda la grilla.
-    /// </summary>
+    // =========================================================
+    // GRILLAS: 7 columnas y secciones de crafteo por clase
+    // =========================================================
+
+    private const int GridColumns = 6;
+    private const string PotionSection = "Pociones";
+    private const string OtherSection = "Otros";
+
+    private readonly List<GameObject> recipeSections = new();
+    private Vector2 recipeSpacing = new Vector2(8f, 8f);
+    private Vector2 recipeCellSize = new Vector2(90f, 90f);
+
+    private static void SetColumns(GridLayoutGroup grid, Vector2 size)
+    {
+        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        grid.constraintCount = GridColumns;
+        grid.cellSize = size;
+    }
+
+    /// <summary>Cambia la grilla única de la escena por una lista vertical de secciones.</summary>
+    private void PrepareRecipeContainer()
+    {
+        if (recipeGridContainer.TryGetComponent(out GridLayoutGroup grid))
+        {
+            recipeSpacing = grid.spacing;
+            recipeCellSize = grid.cellSize;
+            DestroyImmediate(grid); // no pueden convivir dos LayoutGroup
+
+            var list = recipeGridContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+            list.spacing = 12f; // aire entre títulos y grillas
+            list.childControlWidth = list.childControlHeight = true;
+            list.childForceExpandWidth = true;
+            list.childForceExpandHeight = false;
+        }
+    }
+
+    private Transform CreateRecipeSection(string title)
+    {
+        var header = new GameObject($"Header_{title}", typeof(RectTransform));
+        header.transform.SetParent(recipeGridContainer, false);
+        var text = header.AddComponent<TextMeshProUGUI>();
+        text.text = title.ToUpper();
+        text.fontSize = 24f;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.BottomLeft;
+        text.color = UITheme.Current != null ? UITheme.Current.textAccent : Color.white;
+        text.raycastTarget = false;
+        header.AddComponent<LayoutElement>().preferredHeight = 44f;
+
+        var section = new GameObject($"Section_{title}", typeof(RectTransform));
+        section.transform.SetParent(recipeGridContainer, false);
+        var grid = section.AddComponent<GridLayoutGroup>();
+        grid.spacing = recipeSpacing;
+        SetColumns(grid, recipeCellSize);
+
+        recipeSections.Add(header);
+        recipeSections.Add(section);
+        return section.transform;
+    }
+
+    /// <summary>Clase exclusiva del equipo; si no, "Pociones" u "Otros".</summary>
+    private static string SectionOf(ItemData item)
+    {
+        if (item != null && item.ItemType == ItemType.Consumable)
+            return PotionSection;
+
+        if (item is not IEquippable equippable || equippable.AllowedClasses == null)
+            return OtherSection;
+
+        var names = equippable.AllowedClasses
+            .Where(c => c != null)
+            .Select(c => c.DisplayName)
+            .Distinct()
+            .ToList();
+
+        return names.Count == 1 ? names[0] : OtherSection;
+    }
+
+    private static int SectionOrder(string section) => section switch
+    {
+        "Guerrero" => 0,
+        "Cazador" => 1,
+        "Mago" => 2,
+        PotionSection => 4,
+        OtherSection => 5,
+        _ => 3
+    };
+
     private void RefreshCraftableStates()
     {
         foreach (var ui in recipeUIs)

@@ -60,6 +60,8 @@ public class InventoryController : NetworkBehaviour, IInventory, IBatchable
         return store.AddItem(item, amount);
     }
 
+    public bool CanAdd(ItemData item, int amount) => IsServer && store.CanAdd(item, amount);
+
     public bool RemoveItem(ItemData item, int amount = 1)
     {
         if (!IsServer) return false;
