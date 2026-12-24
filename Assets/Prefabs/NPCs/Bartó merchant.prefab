@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 3294719299
+      value: 2614564872
       objectReference: {fileID: 0}
     - target: {fileID: 2587119790520319639, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9181007645400443969, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
+      propertyPath: icon
+      value: 
+      objectReference: {fileID: 21300000, guid: bdb2e84300a282040ab9937b1baee322, type: 3}
     m_RemovedComponents:
     - {fileID: 635677477610642119, guid: 0250b33cc9e715a4894827547ff427af, type: 3}
     m_RemovedGameObjects: []
@@ -91,3 +95,4 @@ MonoBehaviour:
   interactKey: 19
   rotationSeconds: 300
   stockSize: 12
+  maxEquipmentRarity: 1
