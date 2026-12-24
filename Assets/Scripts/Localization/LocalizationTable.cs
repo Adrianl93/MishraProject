@@ -8,6 +8,11 @@ public static class LocalizationTable
 {
     public static readonly Dictionary<string, string> SpanishToEnglish = new()
     {
+        { "Solo Fabricables", "Craftable Only" },
+        { "Todos", "All" },
+        { "Mostrando: solo lo que puedo crear", "Showing: only what I can craft" },
+        { "Mostrar solo lo que puedo crear", "Show only what I can craft" },
+        { "Todavía no tenés materiales para crear nada de esta lista.", "You don't have the materials to craft anything on this list yet." },
         { "Todas", "All" },
         { "{0} de Aprendiz", "Apprentice {0}" },
         { "{0} de Jade", "Jade {0}" },

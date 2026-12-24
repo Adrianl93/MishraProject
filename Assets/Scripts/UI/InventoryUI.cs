@@ -787,11 +787,15 @@ public class InventoryUI : MonoBehaviour
         PrepareRecipeContainer();
 
         CreateRarityFilter();
+        CreateCraftableToggle();
 
         // El filtro de calidad solo afecta al equipo: pociones y demás se ven siempre.
-        var groups = db.GetAll()
-            .Where(r => r != null)
-            .Where(r => rarityFilter == null || r.Output is not IEquippable || r.Output.Rarity == rarityFilter)
+        var visible = db.GetAll().Where(PassesFilters).ToList();
+
+        if (onlyCraftable && visible.Count == 0)
+            CreateEmptyNotice();
+
+        var groups = visible
             .GroupBy(r => SectionOf(r.Output))
             .OrderBy(g => SectionOrder(g.Key));
 
@@ -851,6 +855,60 @@ public class InventoryUI : MonoBehaviour
     }
 
     private ItemRarity? rarityFilter; // null = todas
+    private bool onlyCraftable;       // solo lo que alcanza con lo que tengo
+
+    private bool PassesFilters(CraftingRecipeData recipe)
+    {
+        if (recipe == null) return false;
+        if (rarityFilter != null && recipe.Output is IEquippable && recipe.Output.Rarity != rarityFilter)
+            return false;
+        return !onlyCraftable || CanCraft(recipe);
+    }
+
+    private void CreateCraftableToggle()
+    {
+        var go = new GameObject("CraftableToggle", typeof(RectTransform), typeof(Image),
+                                typeof(Button), typeof(LayoutElement));
+        go.transform.SetParent(recipeGridContainer, false);
+        go.GetComponent<LayoutElement>().preferredHeight = 36f;
+        go.GetComponent<Image>().color = onlyCraftable
+            ? new Color(0.55f, 0.42f, 0.18f, 1f)
+            : new Color(0.20f, 0.17f, 0.12f, 1f);
+        go.GetComponent<Button>().onClick.AddListener(() =>
+        {
+            onlyCraftable = !onlyCraftable;
+            ClearCraftingDetail();
+            RefreshRecipeGrid();
+        });
+        recipeSections.Add(go);
+
+        var text = NewListText(go.transform, onlyCraftable
+            ? "Todos"
+            : "Solo Fabricables", 18f);
+        var rect = text.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private void CreateEmptyNotice()
+    {
+        var text = NewListText(recipeGridContainer, "Todavía no tenés materiales para crear nada de esta lista.", 20f);
+        text.gameObject.AddComponent<LayoutElement>().preferredHeight = 70f;
+        recipeSections.Add(text.gameObject);
+    }
+
+    private static TextMeshProUGUI NewListText(Transform parent, string value, float size)
+    {
+        var go = new GameObject("Text", typeof(RectTransform));
+        go.transform.SetParent(parent, false);
+        var text = go.AddComponent<TextMeshProUGUI>();
+        text.text = value;
+        text.fontSize = size;
+        text.alignment = TextAlignmentOptions.Center;
+        text.raycastTarget = false;
+        return text;
+    }
 
     private void CreateRarityFilter()
     {
@@ -886,6 +944,7 @@ public class InventoryUI : MonoBehaviour
         go.GetComponent<Button>().onClick.AddListener(() =>
         {
             rarityFilter = value;
+            ClearCraftingDetail();
             RefreshRecipeGrid();
         });
 
@@ -960,6 +1019,20 @@ public class InventoryUI : MonoBehaviour
 
     private void RefreshCraftableStates()
     {
+        // Con el filtro activo, si cambió lo que se puede crear hay que rearmar la lista.
+        var database = CraftingRecipeDatabase.Instance;
+        if (onlyCraftable && database != null &&
+            !database.GetAll().Where(PassesFilters).ToHashSet().SetEquals(recipeUIs.Select(ui => ui.Recipe)))
+        {
+            var keep = selectedRecipe;
+            int keepId = selectedRecipeId;
+            ClearCraftingDetail();
+            RefreshRecipeGrid();
+            if (keep != null && CanCraft(keep))
+                ShowCraftingDetail(keep, keepId);
+            return;
+        }
+
         foreach (var ui in recipeUIs)
             ui.SetCraftable(CanCraft(ui.Recipe));
 
