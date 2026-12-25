@@ -14,6 +14,7 @@ public class InventoryContextMenu : MonoBehaviour
     private GameObject blocker;
     private RectTransform panel;
     private TextMeshProUGUI toast;
+    private RectTransform hint;
     private float toastUntil;
 
     private static InventoryContextMenu Instance
@@ -33,6 +34,33 @@ public class InventoryContextMenu : MonoBehaviour
     public static void Show(Player player, ItemData item, int quantity)
     {
         Instance.Open(player, item, quantity);
+    }
+
+    /// <summary>Ayuda flotante al pasar el mouse por un objeto.</summary>
+    public static void ShowHint()
+    {
+        var menu = Instance;
+        if (menu.blocker.activeSelf) return;
+        menu.hint.gameObject.SetActive(true);
+        menu.FollowMouse();
+    }
+
+    public static void HideHint()
+    {
+        if (instance != null && instance.hint != null) instance.hint.gameObject.SetActive(false);
+    }
+
+    private void FollowMouse()
+    {
+        if (Mouse.current == null) return;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvasRect, Mouse.current.position.ReadValue(), null, out Vector2 local);
+
+        // Abajo a la derecha del cursor; del otro lado si no entra.
+        bool flipX = local.x + hint.rect.width + 20f > canvasRect.rect.xMax;
+        bool flipY = local.y - hint.rect.height - 20f < canvasRect.rect.yMin;
+        hint.pivot = new Vector2(flipX ? 1f : 0f, flipY ? 0f : 1f);
+        hint.anchoredPosition = local + new Vector2(flipX ? -20f : 20f, flipY ? 20f : -20f);
     }
 
     public static void Hide()
@@ -82,6 +110,17 @@ public class InventoryContextMenu : MonoBehaviour
         panel.sizeDelta = new Vector2(380f, 0f);
         blocker.SetActive(false);
 
+        var hintObject = NewImage("Hint", transform, new Color(0.08f, 0.07f, 0.06f, 0.95f));
+        hintObject.GetComponent<Image>().raycastTarget = false; // no tapa el objeto
+        hint = (RectTransform)hintObject.transform;
+        hint.anchorMin = hint.anchorMax = new Vector2(0.5f, 0.5f);
+        hint.sizeDelta = new Vector2(310f, 70f);
+        var hintText = NewText("Text", hint, "Clic izquierdo: ver info\nClic derecho: soltar / enviar", 20f);
+        hintText.rectTransform.anchorMin = Vector2.zero;
+        hintText.rectTransform.anchorMax = Vector2.one;
+        hintText.rectTransform.offsetMin = hintText.rectTransform.offsetMax = Vector2.zero;
+        hintObject.SetActive(false);
+
         toast = NewText("Toast", transform, "", 30f);
         var toastRect = toast.rectTransform;
         toastRect.anchorMin = toastRect.anchorMax = new Vector2(0.5f, 0.2f);
@@ -118,6 +157,7 @@ public class InventoryContextMenu : MonoBehaviour
         }
 
         blocker.SetActive(true);
+        HideHint();
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             canvasRect, Mouse.current.position.ReadValue(), null, out Vector2 local);
@@ -148,6 +188,9 @@ public class InventoryContextMenu : MonoBehaviour
 
     private void Update()
     {
+        if (hint.gameObject.activeSelf)
+            FollowMouse();
+
         if (toast.gameObject.activeSelf && Time.unscaledTime >= toastUntil)
             toast.gameObject.SetActive(false);
     }

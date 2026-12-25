@@ -296,9 +296,9 @@ public class InventoryUI : MonoBehaviour
         else if (isOpen && Keyboard.current.escapeKey.wasPressedThisFrame)
             ToggleInventory();
 
-        // Clic con la rueda sobre un objeto: menú Soltar / Enviar.
+        // Clic derecho sobre un objeto: menú Soltar / Enviar.
         if (isOpen && currentTab == Tab.Items &&
-            Mouse.current != null && Mouse.current.middleButton.wasPressedThisFrame &&
+            Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame &&
             InventoryItemUI.Hovered != null && InventoryItemUI.Hovered.isActiveAndEnabled)
         {
             var cell = InventoryItemUI.Hovered;

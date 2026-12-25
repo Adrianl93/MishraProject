@@ -52,6 +52,8 @@ public static class LocalizationTable
         { "Saltar", "Jump" },
         { "Click izquierdo", "Left click" },
         { "Ataque", "Attack" },
+        { "Clic izquierdo: ver info", "Left click: view info" },
+        { "Clic derecho: soltar / enviar", "Right click: drop / send" },
         { "Click derecho", "Right click" },
         { "Ataque especial", "Special attack" },
         { "Interactuar (cofres, NPCs)", "Interact (chests, NPCs)" },

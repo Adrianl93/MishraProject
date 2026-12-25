@@ -53,6 +53,8 @@ public class QuestTrackerUI : MonoBehaviour
     private bool expanded;
     private RectTransform mainRect;
     private RectTransform sideRect;
+    private TMP_Text hintLabel;
+    private bool showingMainQuest;
 
     // Misiones que este tablero mostro como activas. Sirve para detectar cuando
     // una de ellas pasa a Completada y avisar con sonido (solo en este cliente).
@@ -166,9 +168,37 @@ public class QuestTrackerUI : MonoBehaviour
             ? ColorUtility.ToHtmlStringRGB(theme.textMuted)
             : "9C927C";
 
-        return "  <size=55%><color=#" + hex + ">[" + toggleKey + "] " +
+        return "<color=#" + hex + ">[" + toggleKey + "] " +
                (expanded ? "reducir" : "ampliar") +
-               "</color></size>";
+               "</color>";
+    }
+
+    /// <summary>
+    /// Aviso "[J] ampliar" en la esquina inferior derecha del tracker: es la última
+    /// línea del panel de más abajo (el secundario, si está visible).
+    /// </summary>
+    private void UpdateToggleHint()
+    {
+        bool sideVisible = sideRect != null && sideRect.gameObject.activeSelf;
+        RectTransform panel = sideVisible ? sideRect : mainRect;
+
+        if (panel == null || questTitleText == null)
+            return;
+
+        if (hintLabel == null)
+        {
+            var go = new GameObject("ToggleHint", typeof(RectTransform));
+            go.transform.SetParent(panel, false);
+            hintLabel = go.AddComponent<TextMeshProUGUI>();
+            hintLabel.font = questTitleText.font;
+            hintLabel.fontSize = questTitleText.fontSize * 0.55f;
+            hintLabel.alignment = TextAlignmentOptions.BottomRight;
+            hintLabel.raycastTarget = false;
+        }
+
+        hintLabel.transform.SetParent(panel, false);
+        hintLabel.transform.SetAsLastSibling();
+        SetLine(hintLabel, BuildToggleHint(), showingMainQuest || sideVisible);
     }
 
     // =========================================================
@@ -270,6 +300,7 @@ public class QuestTrackerUI : MonoBehaviour
         {
             ClearQuest();
             ClearSideQuest();
+            UpdateToggleHint();
             RefreshLayout();
             return;
         }
@@ -300,6 +331,7 @@ public class QuestTrackerUI : MonoBehaviour
             ClearSideQuest();
         }
 
+        UpdateToggleHint();
         RefreshLayout();
     }
 
@@ -365,7 +397,8 @@ public class QuestTrackerUI : MonoBehaviour
             questTrackerPanel.SetActive(true);
         }
 
-        SetLine(questTitleText, "Mision principal" + BuildToggleHint(), true);
+        SetLine(questTitleText, "Mision principal", true);
+        showingMainQuest = true;
         SetLine(questNameText, questData.questName, expanded);
         SetLine(questObjectivesText, BuildObjectiveText(questData, questState), true);
         SetLine(questRewardsText, BuildRewardText(questData), expanded);
@@ -374,6 +407,7 @@ public class QuestTrackerUI : MonoBehaviour
     private void ClearQuest()
     {
         SetLine(questTitleText, "No hay misiones activas", true);
+        showingMainQuest = false;
         SetLine(questNameText, string.Empty, false);
         SetLine(questObjectivesText, string.Empty, false);
         SetLine(questRewardsText, string.Empty, false);
