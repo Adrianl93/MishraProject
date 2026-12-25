@@ -25,6 +25,7 @@ public class QuestTrackerUI : MonoBehaviour
     [SerializeField] private GameObject questTrackerPanel;
     [SerializeField] private TMP_Text questTitleText;
     [SerializeField] private TMP_Text questNameText;
+    [SerializeField] private TMP_Text questDescriptionText;
     [SerializeField] private TMP_Text questObjectivesText;
     [SerializeField] private TMP_Text questRewardsText;
 
@@ -32,6 +33,7 @@ public class QuestTrackerUI : MonoBehaviour
     [Tooltip("Si se deja vac�o, las misiones secundarias no se muestran.")]
     [SerializeField] private GameObject sideQuestPanel;
     [SerializeField] private TMP_Text sideQuestNameText;
+    [SerializeField] private TMP_Text sideQuestDescriptionText;
     [SerializeField] private TMP_Text sideQuestObjectivesText;
     [SerializeField] private TMP_Text sideQuestRewardsText;
 
@@ -373,6 +375,7 @@ public class QuestTrackerUI : MonoBehaviour
             sideQuestPanel.SetActive(true);
 
         SetLine(sideQuestNameText, questData.questName, expanded);
+        SetLine(sideQuestDescriptionText, questData.description, expanded);
         SetLine(sideQuestObjectivesText, BuildObjectiveText(questData, questState), true);
         SetLine(sideQuestRewardsText, BuildRewardText(questData), expanded);
     }
@@ -383,6 +386,7 @@ public class QuestTrackerUI : MonoBehaviour
             sideQuestPanel.SetActive(false);
 
         SetLine(sideQuestNameText, string.Empty, false);
+        SetLine(sideQuestDescriptionText, string.Empty, false);
         SetLine(sideQuestObjectivesText, string.Empty, false);
         SetLine(sideQuestRewardsText, string.Empty, false);
     }
@@ -400,6 +404,7 @@ public class QuestTrackerUI : MonoBehaviour
         SetLine(questTitleText, "Mision principal", true);
         showingMainQuest = true;
         SetLine(questNameText, questData.questName, expanded);
+        SetLine(questDescriptionText, questData.description, expanded);
         SetLine(questObjectivesText, BuildObjectiveText(questData, questState), true);
         SetLine(questRewardsText, BuildRewardText(questData), expanded);
     }
@@ -409,6 +414,7 @@ public class QuestTrackerUI : MonoBehaviour
         SetLine(questTitleText, "No hay misiones activas", true);
         showingMainQuest = false;
         SetLine(questNameText, string.Empty, false);
+        SetLine(questDescriptionText, string.Empty, false);
         SetLine(questObjectivesText, string.Empty, false);
         SetLine(questRewardsText, string.Empty, false);
     }
