@@ -51,11 +51,25 @@ public class InventoryItemUI : MonoBehaviour, IPointerClickHandler,
     public ItemData Item => itemData;
     public int Quantity => quantity;
 
-    public void OnPointerEnter(PointerEventData eventData) => Hovered = this;
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        Hovered = this;
+        InventoryContextMenu.ShowHint();
+    }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (Hovered == this) Hovered = null;
+        if (Hovered != this) return;
+        Hovered = null;
+        InventoryContextMenu.HideHint();
+    }
+
+    // Si la celda desaparece (cerrar inventario, refrescar), se va el cartelito.
+    private void OnDisable()
+    {
+        if (Hovered != this) return;
+        Hovered = null;
+        InventoryContextMenu.HideHint();
     }
 
     public void OnPointerClick(PointerEventData eventData)

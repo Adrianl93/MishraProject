@@ -3852,6 +3852,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 129766450}
   m_CullTransparentMesh: 1
+--- !u!1 &129945035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 129945036}
+  - component: {fileID: 129945037}
+  m_Layer: 0
+  m_Name: Eldergreen Forest Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &129945036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129945035}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.15397345, z: -0, w: 0.98807496}
+  m_LocalPosition: {x: -198, y: -85.2, z: -486}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 497958761}
+  m_LocalEulerAnglesHint: {x: 0, y: 17.715, z: 0}
+--- !u!114 &129945037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129945035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Bosque de Eldergreen
+  englishName: Eldergreen Forest
+  shape: 1
+  radius: 250
+  width: 800
+  length: 500
+  height: 50
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1 &130272339
 GameObject:
   m_ObjectHideFlags: 0
@@ -7646,7 +7698,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 563491981
+      value: 2069539850
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -9357,6 +9409,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3928277297675293206, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
   m_PrefabInstance: {fileID: 356665553}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &365064510
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 365064511}
+  - component: {fileID: 365064512}
+  m_Layer: 0
+  m_Name: Gloomfang Cave Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &365064511
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365064510}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 345.09058, y: -35.1, z: -423.3295}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2046068984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &365064512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365064510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Cueva de Gloomfang
+  englishName: Gloomfang Cave
+  shape: 0
+  radius: 200
+  width: 30
+  length: 30
+  height: 100
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1001 &368040917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9734,7 +9838,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6572587837708197522, guid: 880428da782d8e34b9600e0119603745, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 510463946
+      value: 1885908395
       objectReference: {fileID: 0}
     - target: {fileID: 6572587837708197522, guid: 880428da782d8e34b9600e0119603745, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -10153,6 +10257,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 91c44b12f4039fe428b9386d2585d520, type: 3}
   m_PrefabInstance: {fileID: 419561203}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &420512066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 420512067}
+  - component: {fileID: 420512068}
+  m_Layer: 0
+  m_Name: Voidreach Cave Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &420512067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420512066}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1489, y: 0, z: 1681}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 691235606}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &420512068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420512066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Cueva de Voidreach
+  englishName: Voidreach Cave
+  shape: 0
+  radius: 200
+  width: 30
+  length: 30
+  height: 100
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1001 &421587091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10398,6 +10554,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 425363529}
   m_CullTransparentMesh: 1
+--- !u!1 &427192117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 427192118}
+  - component: {fileID: 427192119}
+  m_Layer: 0
+  m_Name: Village Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &427192118
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427192117}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 425.8, y: -77.7, z: -610.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 497958761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &427192119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427192117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Pueblo de Oakhollow
+  englishName: Oakhollow Village
+  shape: 0
+  radius: 180
+  width: 30
+  length: 30
+  height: 40
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1001 &428691834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11417,6 +11625,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 476517960}
   m_CullTransparentMesh: 1
+--- !u!1 &497958760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497958761}
+  m_Layer: 0
+  m_Name: Zones
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &497958761
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497958760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 443.15768, y: 111.36034, z: 705.6446}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 959653175}
+  - {fileID: 427192118}
+  - {fileID: 129945036}
+  - {fileID: 1087752545}
+  - {fileID: 1686961637}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &512274984
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13753,7 +13997,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1055841111
+      value: 4030291439
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -14441,6 +14685,7 @@ Transform:
   m_Children:
   - {fileID: 1473157327}
   - {fileID: 425299819}
+  - {fileID: 420512067}
   m_Father: {fileID: 1201234281}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &696210780
@@ -15644,7 +15889,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 3194862083
+      value: 3548703703
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -19174,6 +19419,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6249827913653612964, guid: e2da765e1977c7b46aa33bcf0f380dd5, type: 3}
   m_PrefabInstance: {fileID: 951323743}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &959653173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 959653175}
+  - component: {fileID: 959653174}
+  m_Layer: 0
+  m_Name: City Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &959653174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959653173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: 'Ciudad de Mishra '
+  englishName: Mishra City
+  shape: 0
+  radius: 180
+  width: 30
+  length: 30
+  height: 40
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
+--- !u!4 &959653175
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959653173}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.8, y: 4.1396637, z: -17.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 497958761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &960583385
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21941,7 +22238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 2825937064
+      value: 1169404148
       objectReference: {fileID: 0}
     - target: {fileID: 6539808879527878033, guid: 463e5a29530e15f43853e3e8033f1892, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -22911,6 +23208,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1674837842809556451, guid: d8876fab261c43c46a532c337096da4d, type: 3}
   m_PrefabInstance: {fileID: 1082846408}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1087752544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1087752545}
+  - component: {fileID: 1087752546}
+  m_Layer: 0
+  m_Name: Thornveil Forest Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1087752545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087752544}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 528, y: -91.66034, z: -165.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 497958761}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1087752546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087752544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Bosque de Thornveil
+  englishName: Thornveil Forest
+  shape: 0
+  radius: 250
+  width: 30
+  length: 30
+  height: 100
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1001 &1090485543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25293,7 +25642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 224544917
+      value: 1346908249
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -28959,7 +29308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1057335646
+      value: 1625842639
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -30395,7 +30744,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 449680897
+      value: 1454829338
       objectReference: {fileID: 0}
     - target: {fileID: 2496016636808632122, guid: 84e7d7291f089ec4b96e777726cd309e, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -31180,6 +31529,7 @@ Transform:
   m_Children:
   - {fileID: 648603273}
   - {fileID: 790245723}
+  - {fileID: 2063560651}
   m_Father: {fileID: 1201234281}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1482239326
@@ -35126,6 +35476,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4386502118541502428, guid: adee44f9d609c394ebfd7ac30f034989, type: 3}
   m_PrefabInstance: {fileID: 1684115697}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1686961636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1686961637}
+  - component: {fileID: 1686961638}
+  m_Layer: 0
+  m_Name: Mistwood Forest Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1686961637
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686961636}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.10138594, z: -0, w: 0.9948472}
+  m_LocalPosition: {x: 68.30002, y: -72.1, z: 227}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 497958761}
+  m_LocalEulerAnglesHint: {x: 0, y: 11.638, z: 0}
+--- !u!114 &1686961638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686961636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Bosque de Mistwood
+  englishName: Mistwood Forest
+  shape: 1
+  radius: 100
+  width: 300
+  length: 150
+  height: 50
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1 &1692655566
 GameObject:
   m_ObjectHideFlags: 0
@@ -35828,7 +36230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 4118499335
+      value: 2033398311
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -41196,7 +41598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 1745463468
+      value: 1455849719
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -41336,7 +41738,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: GlobalObjectIdHash
-      value: 3916507920
+      value: 3472141411
       objectReference: {fileID: 0}
     - target: {fileID: 6639178923666364926, guid: 857c307e74d2d1d4984e65e9bf1d7567, type: 3}
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
@@ -41821,6 +42223,7 @@ Transform:
   - {fileID: 883778972}
   - {fileID: 1635551803}
   - {fileID: 106570994}
+  - {fileID: 365064511}
   m_Father: {fileID: 1201234281}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2053039275
@@ -42103,6 +42506,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8924880358064442077, guid: 125a1fcaae7bded4b8e5c4e5c198b971, type: 3}
   m_PrefabInstance: {fileID: 2063506281}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2063560650
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2063560651}
+  - component: {fileID: 2063560652}
+  m_Layer: 0
+  m_Name: Emberdeep Cave Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2063560651
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063560650}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 53.2, y: 40.6, z: 1640}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1474105225}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2063560652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063560650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d57d895b96352a4aa92c1404ef3f773, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaZone
+  zoneName: Cueva de Emberdeep
+  englishName: Emberdeep Cave
+  shape: 0
+  radius: 200
+  width: 30
+  length: 30
+  height: 100
+  gizmoColor: {r: 0.3, g: 0.8, b: 1, a: 1}
 --- !u!1 &2071316271
 GameObject:
   m_ObjectHideFlags: 0
@@ -45655,4 +46110,5 @@ SceneRoots:
   - {fileID: 966170332}
   - {fileID: 1094295876}
   - {fileID: 913885394}
+  - {fileID: 497958761}
   - {fileID: 1598571557}
