@@ -282,7 +282,7 @@ public static class LocalizationTable
         { "Vender todo ({0} oro)", "Sell all ({0} gold)" },
         { "Elegí un objeto.", "Select an item." },
         { "¡Oro insuficiente!", "Not enough gold!" },
-        { "Cuesta {0} y tenés {1}. Te faltan {2}.", "It costs {0} and you have {1}. You need {2} more." },
+        { "Te faltan {2}.", "You need {2} more." },
         { "Vender", "Sell" },
         { "Vendidos", "Sold" },
         { "Vender todo", "Sell all" },

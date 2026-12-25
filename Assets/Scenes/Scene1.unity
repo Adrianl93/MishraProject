@@ -19449,7 +19449,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaZone
   zoneName: 'Ciudad de Mishra '
-  englishName: Mishra Cuty
+  englishName: Mishra City
   shape: 0
   radius: 180
   width: 30
